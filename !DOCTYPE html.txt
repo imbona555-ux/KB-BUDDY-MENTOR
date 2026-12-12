@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KB BUDDY MENTOR | ระบบเทรนนิ่งพนักงานใหม่ บริษัท เกรียงธุรกิจ จำกัด</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        autoxBlue: {
+                            950: '#061A48',
+                            900: '#0B2D78',
+                            800: '#133E9E',
+                            700: '#1D4ED8',
+                            600: '#2563EB',
+                            100: '#DBEAFE',
+                            50: '#EFF6FF',
+                        },
+                        autoxYellow: {
+                            500: '#EAB308',
+                            400: '#FACC15',
+                            300: '#FDE047',
+                            100: '#FEF9C3',
+                            50: '#FEFCE8',
+                        },
+                        autoxRed: {
+                            700: '#B91C1C',
+                            600: '#DC2626',
+                            500: '#EF4444',
+                            100: '#FEE2E2',
+                            50: '#FEF2F2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F1F5F9;
+            color: #0F172A;
+            font-family: 'Prompt', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E2E8F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0B2D78;
+            border-radius: 999px;
+        }
+        .tab-btn.active {
+            background-color: #0B2D78;
+            color: #FFFFFF;
+            border-bottom: 4px solid #FACC15;
+            box-shadow: 0 4px 12px rgba(11, 45, 120, 0.25);
+        }
+        .slide-enter {
+            animation: fadeSlide 0.25s ease-out;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== LOGIN GATE ==================== -->
+    <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-autoxBlue-950 via-autoxBlue-900 to-autoxBlue-800 p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-autoxYellow-400">
+            <!-- Top Ribbon -->
+            <div class="h-3 bg-gradient-to-r from-autoxBlue-900 via-autoxYellow-400 to-autoxRed-600"></div>
+            
+            <div class="p-7 sm:p-8 text-center">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-autoxBlue-900 text-autoxYellow-400 font-extrabold text-3xl shadow-lg border-2 border-autoxYellow-400 mb-4">
+                    KB
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-autoxRed-600 text-white text-xs font-bold tracking-wide mb-2">
+                    บริษัท เกรียงธุรกิจ จำกัด (KBIZ)
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-autoxBlue-900">KB BUDDY MENTOR</h1>
+                <p class="text-sm text-slate-600 mt-1">ระบบรุ่นพี่ AI เทรนนิ่งพนักงานใหม่ • พอร์ต AutoX (เงินไชโย)</p>
+
+                <form id="login-form" class="mt-6 space-y-4 text-left">
+                    <div>
+                        <label for="passcode-input" class="block text-xs font-bold text-autoxBlue-900 uppercase mb-1.5">
+                            รหัสผ่านเข้าห้องเทรนนิ่ง (Passcode)
+                        </label>
+                        <input type="password" id="passcode-input" placeholder="กรอกรหัสผ่าน..." 
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 text-slate-900 font-bold tracking-widest text-center text-lg focus:outline-none focus:border-autoxBlue-800">
+                    </div>
+
+                    <div id="login-error" class="hidden p-3 rounded-xl bg-autoxRed-50 border border-autoxRed-500 text-autoxRed-700 text-xs font-semibold text-center">
+                        รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง หรือกดปุ่มใส่รหัสตัวอย่างด้านล่าง
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-autoxBlue-900 hover:bg-autoxBlue-800 text-white font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2 border-b-4 border-autoxYellow-400">
+                        <span>เข้าสู่ระบบเทรนนิ่ง</span>
+                        <svg class="w-5 h-5 text-autoxYellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </button>
+
+                    <button type="button" id="demo-fill-btn" class="w-full py-2.5 rounded-xl bg-autoxYellow-400 hover:bg-autoxYellow-300 text-autoxBlue-950 font-bold text-xs shadow transition-all">
+                        ⚡ กดใส่รหัสตัวอย่างอัตโนมัติ (KBIZ2026)
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-center gap-2 text-[11px] text-slate-500">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>อัปเดต พ.ร.บ.ทวงถามหนี้ 2558 (Update 2569) & PDPA 4P-SMILE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APPLICATION ==================== -->
+    <div id="app-shell" class="hidden flex-1 flex flex-col max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 gap-4">
+
+        <!-- TOP HEADER -->
+        <header class="bg-autoxBlue-900 text-white rounded-2xl shadow-lg border-b-4 border-autoxYellow-400 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-autoxYellow-400 text-autoxBlue-950 font-extrabold text-xl flex items-center justify-center shadow shrink-0">
+                    KB
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">KB BUDDY MENTOR</h1>
+                        <span class="px-2.5 py-0.5 rounded-full bg-autoxRed-600 text-white text-[10px] font-bold">AutoX (เงินไชโย)</span>
+                    </div>
+                    <p class="text-xs text-autoxBlue-100">พี่เลี้ยง AI ประจำทีม • บริษัท เกรียงธุรกิจ จำกัด (KBIZ)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="hidden md:flex items-center gap-2 bg-autoxBlue-950/70 px-3 py-1.5 rounded-xl border border-autoxBlue-700 text-xs">
+                    <span class="text-autoxYellow-400 font-bold">สายเจาะลึกทีมงาน:</span>
+                    <span class="text-white">พี่พิงค์ (Admin), พี่นิสา, พี่ตาล</span>
+                </div>
+                <button id="logout-btn" class="px-3 py-2 rounded-xl bg-autoxRed-600 hover:bg-autoxRed-700 text-white text-xs font-bold shadow transition-colors">
+                    ออกจากระบบ
+                </button>
+            </div>
+        </header>
+
+        <!-- NAVIGATION TABS (6 TABS) -->
+        <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            <button data-tab="tab-chat" class="tab-btn active bg-white text-autoxBlue-900 border border-slate-200 hover:bg-autoxBlue-50 rounded-xl p-2.5 text-left transition-all flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-autoxYellow-400 text-autoxBlue-950 font-bold flex items-center justify-center text-sm shrink-0">💬</span>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold truncate">1. แชทถามรุ่นพี่</div>
+                    <div class="text-[10px] opacity-80 truncate">AI ตอบ 50 Q&A</div>
+                </div>
+            </button>
+
+            <button data-tab="tab-slides" class="tab-btn bg-white text-autoxBlue-900 border border-slate-200 hover:bg-autoxBlue-50 rounded-xl p-2.5 text-left transition-all flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-autoxBlue-100 text-autoxBlue-900 font-bold flex items-center justify-center text-sm shrink-0">📊</span>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold truncate">2. สไลด์อบรม</div>
+                    <div class="text-[10px] opacity-80 truncate">4P & SMILE 10 หน้า</div>
+                </div>
+            </button>
+
+            <button data-tab="tab-directory" class="tab-btn bg-white text-autoxBlue-900 border border-slate-200 hover:bg-autoxBlue-50 rounded-xl p-2.5 text-left transition-all flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-autoxYellow-100 text-autoxBlue-900 font-bold flex items-center justify-center text-sm shrink-0">📚</span>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold truncate">3. คลังความรู้ AutoX</div>
+                    <div class="text-[10px] opacity-80 truncate">คลัง 50 Q&A & เงื่อนไข</div>
+                </div>
+            </button>
+
+            <button data-tab="tab-roleplay" class="tab-btn bg-white text-autoxBlue-900 border border-slate-200 hover:bg-autoxBlue-50 rounded-xl p-2.5 text-left transition-all flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-autoxRed-100 text-autoxRed-700 font-bold flex items-center justify-center text-sm shrink-0">🎙️</span>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold truncate">4. ฝึกพูด & สคริปต์</div>
+                    <div class="text-[10px] opacity-80 truncate">ไมค์เสียงจริง + บทพูด</div>
+                </div>
+            </button>
+
+            <button data-tab="tab-quiz" class="tab-btn bg-white text-autoxBlue-900 border border-slate-200 hover:bg-autoxBlue-50 rounded-xl p-2.5 text-left transition-all flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-sm shrink-0">📝</span>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold truncate">5. ข้อสอบ 10 ข้อ</div>
+                    <div class="text-[10px] opacity-80 truncate">วัดผล พ.ร.บ. & PDPA</div>
+                </div>
+            </button>
+
+            <button data-tab="tab-team" class="tab-btn bg-white text-autoxBlue-900 border border-slate-200 hover:bg-autoxBlue-50 rounded-xl p-2.5 text-left transition-all flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-800 font-bold flex items-center justify-center text-sm shrink-0">👥</span>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold truncate">6. ทีมงาน & แผน 4 วีค</div>
+                    <div class="text-[10px] opacity-80 truncate">พี่ในทีม & เช็กลิสต์</div>
+                </div>
+            </button>
+        </nav>
+
+        <!-- ==================== TAB 1: CHAT WITH KB BUDDY AI ==================== -->
+        <section id="tab-chat" class="tab-content flex-1 bg-white rounded-2xl border border-slate-200 shadow-md flex flex-col overflow-hidden min-h-[540px]">
+            <!-- Chat Header -->
+            <div class="bg-autoxBlue-50 border-b border-autoxBlue-100 px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-autoxBlue-900 text-autoxYellow-400 font-bold flex items-center justify-center shadow">
+                        KB
+                    </div>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-autoxBlue-900">ถามพี่ KB Buddy ได้ทุกเรื่อง (พ.ร.บ.ทวงหนี้, PDPA, งาน AutoX)</h2>
+                        <p class="text-xs text-slate-600">รองรับฐานข้อมูล 50 Q&A เจาะลึก + กฎหมาย + สคริปต์ + ขั้นตอนคืนรถ/ปิดบัญชี</p>
+                    </div>
+                </div>
+                <button id="clear-chat-btn" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-autoxRed-50 hover:text-autoxRed-600 hover:border-autoxRed-300 text-xs font-semibold text-slate-600 transition-colors">
+                    ล้างแชท
+                </button>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chat-messages" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4 bg-slate-50/60 max-h-[400px]">
+                <!-- Welcome Message -->
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-full bg-autoxBlue-900 text-autoxYellow-400 font-bold text-xs flex items-center justify-center shrink-0 mt-1 shadow">KB</div>
+                    <div class="bg-white border-2 border-autoxBlue-100 rounded-2xl rounded-tl-none p-4 shadow-sm max-w-3xl text-sm text-slate-800 space-y-2">
+                        <p class="font-bold text-autoxBlue-900 text-base">สวัสดีครับน้องใหม่! ยินดีต้อนรับสู่ บริษัท เกรียงธุรกิจ จำกัด (KBIZ) 👋</p>
+                        <p class="font-body leading-relaxed">
+                            พี่คือ <b>KB Buddy Mentor</b> พี่เลี้ยงประจำพอร์ต <b>AutoX (เงินไชโย)</b> น้องสงสัยเรื่อง พ.ร.บ.ทวงถามหนี้, กฎหมาย PDPA, ส่วนลด สคบ., โครงการช่วยเหลือ (APCA / TDR / Hair Cut / Step Up / ผ่อง), Action Code หรือเวลาส่ง Daily Report พิมพ์ถามพี่ได้เลยครับ!
+                        </p>
+                        <div class="p-2.5 rounded-xl bg-autoxYellow-50 border border-autoxYellow-400 text-xs text-autoxBlue-950 font-medium">
+                            💡 <b>จำง่ายๆ:</b> ทีมเรามีพี่ๆ 7 คน ถามได้ทุกคน แต่ถ้าอยากได้ข้อมูลละเอียดเจาะลึก ให้ถาม <b>พี่พิงค์ (Admin), พี่นิสา หรือ พี่ตาล</b> ได้เลยครับ!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Ask Chips -->
+            <div class="px-4 sm:px-6 py-2.5 bg-autoxBlue-50/70 border-t border-autoxBlue-100">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2 py-0.5 rounded bg-autoxYellow-400 text-autoxBlue-950 text-[10px] font-extrabold">กดถามด่วน</span>
+                    <span class="text-xs font-semibold text-autoxBlue-900">คำถามยอดฮิตที่น้องใหม่ต้องรู้:</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button class="quick-prompt-btn px-3 py-1.5 rounded-full bg-white hover:bg-autoxBlue-900 hover:text-white border border-autoxBlue-200 text-xs font-medium text-autoxBlue-900 transition-colors shadow-xs">
+                        ทวงหนี้กับบิดาได้ไหม?
+                    </button>
+                    <button class="quick-prompt-btn px-3 py-1.5 rounded-full bg-white hover:bg-autoxBlue-900 hover:text-white border border-autoxBlue-200 text-xs font-medium text-autoxBlue-900 transition-colors shadow-xs">
+                        ภรรยารับสายแทนพูดยังไง?
+                    </button>
+                    <button class="quick-prompt-btn px-3 py-1.5 rounded-full bg-white hover:bg-autoxBlue-900 hover:text-white border border-autoxBlue-200 text-xs font-medium text-autoxBlue-900 transition-colors shadow-xs">
+                        ส่วนลดปิดบัญชี สคบ. 60/70/100%
+                    </button>
+                    <button class="quick-prompt-btn px-3 py-1.5 rounded-full bg-white hover:bg-autoxBlue-900 hover:text-white border border-autoxBlue-200 text-xs font-medium text-autoxBlue-900 transition-colors shadow-xs">
+                        เงื่อนไข APCA / TDR / Hair Cut / Step Up
+                    </button>
+                    <button class="quick-prompt-btn px-3 py-1.5 rounded-full bg-white hover:bg-autoxBlue-900 hover:text-white border border-autoxBlue-200 text-xs font-medium text-autoxBlue-900 transition-colors shadow-xs">
+                        PDPA มาตรา 40 & การบันทึกเสียง
+                    </button>
+                    <button class="quick-prompt-btn px-3 py-1.5 rounded-full bg-white hover:bg-autoxBlue-900 hover:text-white border border-autoxBlue-200 text-xs font-medium text-autoxBlue-900 transition-colors shadow-xs">
+                        ตารางค่าคอมมิชชัน & ส่วนลดปิดบัญชี
+                    </button>
+                    <button class="quick-prompt-btn px-3 py-1.5 rounded-full bg-white hover:bg-autoxBlue-900 hover:text-white border border-autoxBlue-200 text-xs font-medium text-autoxBlue-900 transition-colors shadow-xs">
+                        เวลาส่ง Daily Report & Action Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Input Form -->
+            <form id="chat-form" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex gap-2">
+                <input type="text" id="chat-input" placeholder="พิมพ์คำถามที่สงสัย เช่น 'ทวงหนี้กับบิดา', 'คืนรถหนี้จบไหม', 'ผ่องคืออะไร'..." 
+                    class="flex-1 px-4 py-3 rounded-xl bg-slate-100 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-autoxBlue-800">
+                <button type="submit" class="px-5 py-3 rounded-xl bg-autoxBlue-900 hover:bg-autoxBlue-800 text-white font-bold text-sm shadow transition-all flex items-center gap-1.5 border-b-4 border-autoxYellow-400 shrink-0">
+                    <span>ส่งคำถาม</span>
+                    <svg class="w-4 h-4 text-autoxYellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- ==================== TAB 2: TRAINING SLIDES (4P & SMILE) ==================== -->
+        <section id="tab-slides" class="tab-content hidden flex-1 bg-white rounded-2xl border border-slate-200 shadow-md p-4 sm:p-6 flex flex-col justify-between">
+            <div>
+                <!-- Slide Controls Header -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded bg-autoxRed-600 text-white text-xs font-bold">หลักสูตรบังคับสัปดาห์ที่ 1</span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-autoxBlue-900 mt-1">สไลด์อบรม: พ.ร.บ.ทวงถามหนี้ 2558 (Update 2569) + PDPA ผ่านหลัก 4P & SMILE</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="slide-counter" class="px-3.5 py-1.5 rounded-xl bg-autoxBlue-900 text-autoxYellow-400 font-bold text-sm">
+                            หน้า 1 / 10
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Slide Viewport -->
+                <div id="slide-viewport" class="mt-5 min-h-[340px] rounded-2xl border-2 border-autoxBlue-900 bg-gradient-to-br from-white to-autoxBlue-50 p-5 sm:p-8 shadow-inner slide-enter">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Slide Navigation Footer -->
+            <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <button id="prev-slide-btn" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition-colors disabled:opacity-40">
+                    ← สไลด์ก่อนหน้า
+                </button>
+
+                <!-- Slide Dots -->
+                <div id="slide-dots" class="flex flex-wrap justify-center gap-1.5">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <button id="next-slide-btn" class="px-5 py-2.5 rounded-xl bg-autoxBlue-900 hover:bg-autoxBlue-800 text-white font-bold text-sm shadow transition-colors border-b-4 border-autoxYellow-400">
+                    สไลด์ถัดไป →
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: KNOWLEDGE DIRECTORY & 50 Q&A ==================== -->
+        <section id="tab-directory" class="tab-content hidden flex-1 bg-white rounded-2xl border border-slate-200 shadow-md p-4 sm:p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded bg-autoxYellow-400 text-autoxBlue-950 text-xs font-extrabold">คลิกการ์ดเพื่อเปิดอ่านเต็มจอ</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-autoxBlue-900 mt-1">คลังความรู้ AutoX & คลังถาม-ตอบ 50 ข้อ</h2>
+                    <p class="text-xs text-slate-600">ค้นหาคำศัพท์ เงื่อนไขโครงการช่วยเหลือ Action Code ตารางคอมมิชชัน และ 50 คำถามหน้างาน</p>
+                </div>
+
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="dir-search" placeholder="ค้นหา เช่น บิดา, TDR, 115, 4P, PDPA..." 
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-autoxBlue-800">
+                    <svg class="w-4 h-4 text-autoxBlue-900 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+            </div>
+
+            <!-- Main Category Filters -->
+            <div class="flex flex-wrap gap-2 mt-4 mb-3">
+                <button data-filter="all" class="dir-filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-autoxBlue-900 text-white shadow">
+                    ทั้งหมด (62 หัวข้อ)
+                </button>
+                <button data-filter="qa50" class="dir-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-autoxYellow-100 text-autoxBlue-950 border border-autoxYellow-400 hover:bg-autoxYellow-300 transition-colors">
+                    ❓ คลัง Q&A 50 ข้อ (แยก 8 หมวด)
+                </button>
+                <button data-filter="law" class="dir-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-autoxRed-50 text-autoxRed-700 border border-autoxRed-200 hover:bg-autoxRed-100 transition-colors">
+                    ⚖️ พ.ร.บ. & PDPA
+                </button>
+                <button data-filter="program" class="dir-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-autoxBlue-50 text-autoxBlue-900 border border-autoxBlue-200 hover:bg-autoxBlue-100 transition-colors">
+                    🤝 โครงการช่วยเหลือ AutoX
+                </button>
+                <button data-filter="process" class="dir-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200 transition-colors">
+                    🔄 ขั้นตอน Action Code & Report
+                </button>
+                <button data-filter="comm" class="dir-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors">
+                    💰 ค่าคอมมิชชัน & Rollback
+                </button>
+            </div>
+
+            <!-- Sub-filters for 50 Q&A -->
+            <div id="qa50-subfilters" class="hidden flex-wrap gap-1.5 mb-4 p-3 rounded-xl bg-autoxBlue-50 border border-autoxBlue-200">
+                <span class="text-xs font-bold text-autoxBlue-900 mr-1 self-center">เลือกหมวด Q&A:</span>
+                <button data-qacat="all" class="qa-sub-btn active px-2.5 py-1 rounded-lg text-xs font-bold bg-autoxBlue-900 text-white">ทั้งหมด (50)</button>
+                <button data-qacat="1" class="qa-sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-autoxBlue-900 border border-autoxBlue-200">1. บุคคลที่สาม/ผู้ค้ำ (1-7)</button>
+                <button data-qacat="2" class="qa-sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-autoxBlue-900 border border-autoxBlue-200">2. เวลา/ความถี่ (8-13)</button>
+                <button data-qacat="3" class="qa-sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-autoxBlue-900 border border-autoxBlue-200">3. สถานที่/เอกสาร (14-17)</button>
+                <button data-qacat="4" class="qa-sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-autoxBlue-900 border border-autoxBlue-200">4. ข้อห้าม/PDPA (18-24)</button>
+                <button data-qacat="5" class="qa-sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-autoxBlue-900 border border-autoxBlue-200">5. ปิดบัญชี/คืนรถ (25-30)</button>
+                <button data-qacat="6" class="qa-sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-autoxBlue-900 border border-autoxBlue-200">6. เช่าซื้อ/สคบ. (31-38)</button>
+                <button data-qacat="7" class="qa-sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-autoxBlue-900 border border-autoxBlue-200">7. ความปลอดภัย PDPA (39-43)</button>
+                <button data-qacat="8" class="qa-sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-autoxBlue-900 border border-autoxBlue-200">8. AutoX & PDPA OA (44-50)</button>
+            </div>
+
+            <!-- Grid -->
+            <div id="dir-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: VOICE ROLEPLAY & AUTOX SCRIPTS ==================== -->
+        <section id="tab-roleplay" class="tab-content hidden flex-1 space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- Left: Voice Roleplay Simulator (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-md p-4 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded bg-autoxRed-600 text-white text-xs font-bold">ฝึกซ้อมปฏิบัติจริง 14 สถานการณ์</span>
+                                <h2 class="text-lg font-extrabold text-autoxBlue-900 mt-1">ห้องซ้อมโทร Roleplay (รองรับไมโครโฟนเสียงจริง)</h2>
+                            </div>
+                            <select id="rp-scenario-select" class="w-full sm:w-auto max-w-full px-3 py-2 rounded-xl bg-autoxBlue-50 border border-autoxBlue-300 text-xs font-bold text-autoxBlue-900 focus:outline-none">
+                                <option value="spouse">1. ภรรยารับสายแทน (ทดสอบ 4P / PDPA)</option>
+                                <option value="excuse">2. ลูกค้าบอกตกงาน ไม่มีเงินจ่าย (เสนอ APCA)</option>
+                                <option value="haircut">3. ลูกค้าขอส่วนลดปิดบัญชี (Hair Cut)</option>
+                                <option value="thirdparty_car">4. รถให้คนอื่นใช้ ให้ไปทวงกับคนนั้นแทน</option>
+                                <option value="personal_acc">5. ลูกค้าขอโอนเงินเข้าบัญชีส่วนตัวพนักงาน</option>
+                                <option value="partial_pay">6. ลูกค้าขอจ่ายบางส่วน / จ่ายขั้นต่ำ</option>
+                                <option value="already_paid">7. ลูกค้าอ้างว่าจ่ายเงินไปแล้วเมื่อวาน</option>
+                                <option value="broken_car">8. ขอคืนรถ แต่รถเสียสตาร์ทไม่ติด</option>
+                                <option value="challenge_sue">9. ลูกค้าท้าทายให้ฟ้องศาล ("อยากฟ้องก็ฟ้องเลย")</option>
+                                <option value="refinance_pong">10. ลูกค้าขอย้ายไฟแนนซ์ไปที่อื่น ("ผ่อง")</option>
+                                <option value="call_evening">11. ลูกค้าขอวางสาย บอกให้โทรใหม่ตอนเย็น</option>
+                                <option value="credit_bureau">12. ถามว่าจ่ายปิดวันนี้ ลบเครดิตบูโรทันทีไหม</option>
+                                <option value="enforcement_fee">13. ขั้นบังคับคดีแล้ว กังวลค่าถอนอายัด/ยึดทรัพย์</option>
+                                <option value="tdr_90plus">14. เสนอโครงการ TDR ค้าง >90 วัน (ข้อดี-ข้อเสีย & นัดสาขา)</option>
+                            </select>
+                        </div>
+
+                        <!-- 4P Compliance Radar -->
+                        <div id="compliance-radar" class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900 text-xs font-semibold flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-emerald-600 shrink-0"></span>
+                            <span>4P & PDPA Radar: ปกติ — ยังไม่พบคำต้องห้ามตาม พ.ร.บ.ทวงถามหนี้</span>
+                        </div>
+
+                        <!-- Roleplay Conversation Box -->
+                        <div id="rp-chat-box" class="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 min-h-[210px] max-h-[250px] overflow-y-auto space-y-3 text-sm">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Voice & Text Input -->
+                    <div class="mt-4 pt-3 border-t border-slate-200 space-y-2.5">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="mic-btn" class="px-4 py-2.5 rounded-xl bg-autoxRed-600 hover:bg-autoxRed-700 text-white font-bold text-xs shadow flex items-center gap-2 transition-all">
+                                <span>🎙️ กดพูดออกเสียง (ไมโครโฟน)</span>
+                            </button>
+                            <button type="button" id="rp-hint-btn" class="px-3.5 py-2.5 rounded-xl bg-autoxYellow-400 hover:bg-autoxYellow-300 text-autoxBlue-950 font-bold text-xs shadow transition-all">
+                                💡 ดูแนวทางตอบที่ถูกต้อง
+                            </button>
+                            <button type="button" id="rp-reset-btn" class="px-3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition-all">
+                                เริ่มสายใหม่
+                            </button>
+                        </div>
+                        <div id="mic-status" class="hidden text-xs font-bold text-autoxRed-600 animate-pulse">
+                            🔴 กำลังฟังเสียงพูดของคุณ... พูดประโยคสนทนาได้เลยครับ
+                        </div>
+                        <form id="rp-form" class="flex gap-2">
+                            <input type="text" id="rp-input" placeholder="พูดใส่ไมค์ หรือพิมพ์ประโยคตอบกลับลูกค้าที่นี่..." 
+                                class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm focus:outline-none focus:bg-white focus:border-autoxBlue-800">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-autoxBlue-900 hover:bg-autoxBlue-800 text-white font-bold text-xs shadow border-b-2 border-autoxYellow-400">
+                                ส่งคำพูด
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right: AutoX Official Scripts Library (5 cols) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-md p-4 sm:p-6 flex flex-col">
+                    <div class="pb-3 border-b border-slate-200">
+                        <span class="px-2.5 py-0.5 rounded bg-autoxBlue-900 text-autoxYellow-400 text-xs font-bold">คู่มือบทสนทนามาตรฐาน</span>
+                        <h2 class="text-lg font-extrabold text-autoxBlue-900 mt-1">สคริปต์ AutoX ครบทุกช่วงอายุหนี้</h2>
+                    </div>
+
+                    <div class="mt-3 flex flex-wrap gap-1.5" id="script-tabs">
+                        <button data-script="pastdue" class="script-tab-btn active px-2.5 py-1.5 rounded-lg text-xs font-bold bg-autoxBlue-900 text-white">Past Due (ค้างงวด)</button>
+                        <button data-script="prefiling" class="script-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">ก่อนฟ้อง</button>
+                        <button data-script="incourt" class="script-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">ระหว่างฟ้อง</button>
+                        <button data-script="postjudgment" class="script-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">หลังคำพิพากษา</button>
+                        <button data-script="enforcement" class="script-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">บังคับคดีแล้ว</button>
+                        <button data-script="refinance" class="script-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">เสนอ "ผ่อง"</button>
+                    </div>
+
+                    <div id="script-content-box" class="mt-3 flex-1 p-4 rounded-xl bg-autoxBlue-50 border border-autoxBlue-200 text-xs sm:text-sm text-slate-800 font-body leading-relaxed overflow-y-auto max-h-[300px]">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <button id="copy-script-btn" class="mt-3 w-full py-2.5 rounded-xl bg-autoxYellow-400 hover:bg-autoxYellow-300 text-autoxBlue-950 font-bold text-xs shadow transition-colors">
+                        📋 คัดลอกสคริปต์นี้ไปฝึกอ่าน
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: 10-QUESTION EXAM ==================== -->
+        <section id="tab-quiz" class="tab-content hidden flex-1 bg-white rounded-2xl border border-slate-200 shadow-md p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded bg-autoxRed-600 text-white text-xs font-bold">เกณฑ์ผ่าน 8 / 10 ข้อ</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-autoxBlue-900 mt-1">แบบทดสอบวัดความรู้ พ.ร.บ.ทวงถามหนี้ & PDPA (10 ข้อพร้อมเฉลย)</h2>
+                </div>
+                <button id="reset-quiz-btn" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">
+                    ล้างคำตอบทำใหม่
+                </button>
+            </div>
+
+            <!-- Score Result Banner -->
+            <div id="quiz-result-banner" class="hidden mt-4 p-4 rounded-2xl border-2 text-center">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Questions Container -->
+            <div id="quiz-container" class="mt-5 space-y-5">
+                <!-- Rendered by JS -->
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 flex justify-center">
+                <button id="submit-quiz-btn" class="px-8 py-3.5 rounded-xl bg-autoxBlue-900 hover:bg-autoxBlue-800 text-white font-extrabold text-base shadow-lg border-b-4 border-autoxYellow-400 transition-all">
+                    ✅ ส่งคำตอบและตรวจคะแนนทันที
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: TEAM DIRECTORY & 4-WEEK PLAN ==================== -->
+        <section id="tab-team" class="tab-content hidden flex-1 space-y-5">
+            <!-- Team Directory -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-4 sm:p-6">
+                <div class="pb-3 border-b border-slate-200">
+                    <span class="px-2.5 py-0.5 rounded bg-autoxYellow-400 text-autoxBlue-950 text-xs font-extrabold">ทำเนียบพี่เลี้ยงในทีม</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-autoxBlue-900 mt-1">รายชื่อพี่ๆ ในทีม KBIZ (ถามได้ทุกคน • สายเจาะลึกถาม พี่พิงค์ / พี่นิสา / พี่ตาล)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4">
+                    <!-- Deep-dive Mentors (Highlighted) -->
+                    <div class="p-4 rounded-2xl bg-autoxBlue-900 text-white border-2 border-autoxYellow-400 shadow-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-0.5 rounded bg-autoxYellow-400 text-autoxBlue-950 text-[10px] font-extrabold">⭐ สายเจาะลึก / ถามละเอียดได้</span>
+                            <span class="text-xs font-bold text-autoxYellow-300">ADMIN</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold">พี่พิงค์</h3>
+                        <p class="text-xs text-autoxBlue-100 mt-1">ตำแหน่ง: Admin ประจำทีม • สอบถามรายละเอียดงานเอกสาร ระบบ รายงาน และขั้นตอนเชิงลึกได้</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-autoxBlue-900 text-white border-2 border-autoxYellow-400 shadow-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-0.5 rounded bg-autoxYellow-400 text-autoxBlue-950 text-[10px] font-extrabold">⭐ สายเจาะลึก / ถามละเอียดได้</span>
+                            <span class="text-xs font-bold text-autoxYellow-300">COLLECTOR</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold">พี่นิสา</h3>
+                        <p class="text-xs text-autoxBlue-100 mt-1">ตำแหน่ง: Collector • ปรึกษาเทคนิคการเจรจา เงื่อนไขโครงการ และเคสละเอียดได้ทุกเมื่อ</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-autoxBlue-900 text-white border-2 border-autoxYellow-400 shadow-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-0.5 rounded bg-autoxYellow-400 text-autoxBlue-950 text-[10px] font-extrabold">⭐ สายเจาะลึก / ถามละเอียดได้</span>
+                            <span class="text-xs font-bold text-autoxYellow-300">COLLECTOR</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold">พี่ตาล</h3>
+                        <p class="text-xs text-autoxBlue-100 mt-1">ตำแหน่ง: Collector • ปรึกษาขั้นตอนการปิดยอด การแก้ข้อโต้แย้ง และรายละเอียดงานเชิงลึกได้</p>
+                    </div>
+
+                    <!-- Teammates -->
+                    <div class="p-4 rounded-2xl bg-autoxBlue-50 border border-autoxBlue-200 text-autoxBlue-950">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-0.5 rounded bg-white text-autoxBlue-900 border border-autoxBlue-200 text-[10px] font-bold">พี่เลี้ยงในทีม</span>
+                            <span class="text-xs font-bold text-autoxBlue-700">COLLECTOR</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold">พี่บุ๊ค</h3>
+                        <p class="text-xs text-slate-600 mt-1">ตำแหน่ง: Collector • สอบถามงานหน้างาน สคริปต์ และการโทรติดตามหนี้ได้ตลอด</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-autoxBlue-50 border border-autoxBlue-200 text-autoxBlue-950">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-0.5 rounded bg-white text-autoxBlue-900 border border-autoxBlue-200 text-[10px] font-bold">พี่เลี้ยงในทีม</span>
+                            <span class="text-xs font-bold text-autoxBlue-700">COLLECTOR</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold">พี่สกาย</h3>
+                        <p class="text-xs text-slate-600 mt-1">ตำแหน่ง: Collector • สอบถามงานหน้างาน สคริปต์ และการโทรติดตามหนี้ได้ตลอด</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-autoxBlue-50 border border-autoxBlue-200 text-autoxBlue-950">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-0.5 rounded bg-white text-autoxBlue-900 border border-autoxBlue-200 text-[10px] font-bold">พี่เลี้ยงในทีม</span>
+                            <span class="text-xs font-bold text-autoxBlue-700">COLLECTOR</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold">พี่ทิว</h3>
+                        <p class="text-xs text-slate-600 mt-1">ตำแหน่ง: Collector • สอบถามงานหน้างาน สคริปต์ และการโทรติดตามหนี้ได้ตลอด</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-autoxBlue-50 border border-autoxBlue-200 text-autoxBlue-950">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-0.5 rounded bg-white text-autoxBlue-900 border border-autoxBlue-200 text-[10px] font-bold">พี่เลี้ยงในทีม</span>
+                            <span class="text-xs font-bold text-autoxBlue-700">COLLECTOR</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold">พี่ยิม</h3>
+                        <p class="text-xs text-slate-600 mt-1">ตำแหน่ง: Collector • สอบถามงานหน้างาน สคริปต์ และการโทรติดตามหนี้ได้ตลอด</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-Week Training Roadmap -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded bg-autoxRed-600 text-white text-xs font-bold">แผนปั้นพนักงานใหม่ 30 วัน</span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-autoxBlue-900 mt-1">เช็กลิสต์การเรียนรู้ 4 สัปดาห์ (บันทึกความคืบหน้าอัตโนมัติ)</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-36 sm:w-48 h-3 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="roadmap-progress-bar" class="h-full bg-autoxBlue-900 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <span id="roadmap-progress-text" class="text-sm font-extrabold text-autoxBlue-900">0%</span>
+                    </div>
+                </div>
+
+                <div id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================== FULL-DETAIL KNOWLEDGE MODAL ==================== -->
+    <div id="knowledge-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
+        <div class="w-full max-w-4xl bg-white rounded-2xl border-4 border-autoxBlue-900 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-autoxBlue-900 text-white px-5 py-4 flex items-start justify-between gap-3 border-b-4 border-autoxYellow-400">
+                <div>
+                    <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded text-xs font-bold mb-1">หมวดหมู่</span>
+                    <h3 id="modal-title" class="text-base sm:text-lg font-extrabold leading-snug">หัวข้อความรู้</h3>
+                </div>
+                <button id="close-modal-btn" class="p-1.5 rounded-lg bg-autoxRed-600 hover:bg-autoxRed-700 text-white font-bold text-xs shrink-0">
+                    ✕ ปิด
+                </button>
+            </div>
+            <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto text-sm text-slate-800 font-body space-y-3">
+                <!-- Rendered by JS -->
+            </div>
+            <div class="px-5 py-3 bg-slate-100 border-t border-slate-200 flex justify-end">
+                <button id="close-modal-footer-btn" class="px-5 py-2 rounded-xl bg-autoxBlue-900 text-white font-bold text-xs">
+                    เข้าใจแล้ว ปิดหน้าต่าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden px-4 py-3 rounded-xl bg-autoxBlue-900 text-white border-2 border-autoxYellow-400 shadow-xl text-xs font-bold">
+        คัดลอกข้อความเรียบร้อยแล้ว!
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // ---------------- 1. LOGIN & SESSION ----------------
+        const PASSCODE = "KBIZ2026";
+        const loginScreen = document.getElementById('login-screen');
+        const appShell = document.getElementById('app-shell');
+        const loginForm = document.getElementById('login-form');
+        const passcodeInput = document.getElementById('passcode-input');
+        const loginError = document.getElementById('login-error');
+
+        function unlockApp() {
+            loginScreen.classList.add('hidden');
+            appShell.classList.remove('hidden');
+            localStorage.setItem('kb_buddy_auth', 'true');
+        }
+
+        if (localStorage.getItem('kb_buddy_auth') === 'true') {
+            unlockApp();
+        }
+
+        document.getElementById('demo-fill-btn').addEventListener('click', () => {
+            passcodeInput.value = PASSCODE;
+            loginError.classList.add('hidden');
+            unlockApp();
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (passcodeInput.value.trim().toUpperCase() === PASSCODE) {
+                loginError.classList.add('hidden');
+                unlockApp();
+            } else {
+                loginError.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            localStorage.removeItem('kb_buddy_auth');
+            appShell.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            passcodeInput.value = '';
+        });
+
+        // ---------------- 2. TAB NAVIGATION ----------------
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-tab');
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                tabContents.forEach(sec => {
+                    if (sec.id === targetId) {
+                        sec.classList.remove('hidden');
+                    } else {
+                        sec.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // ---------------- 3. 50 Q&A DATABASE ----------------
+        const fiftyQAData = [
+            { id: 1, qacat: '1', catName: 'หมวด 1: บุคคลที่สาม & ผู้ค้ำ', keys: ['บิดา', 'มารดา', 'พ่อ', 'แม่', 'ญาติ', 'จ่ายแทน'], q: '1. โทรไปหาบิดา มารดา หรือญาติของลูกหนี้ เพื่อให้มาช่วยจ่ายหนี้แทนได้ไหม?', a: '<b>ไม่ได้ครับ</b> ตาม พ.ร.บ.ทวงถามหนี้ มาตรา 8 ห้ามทวงถามหนี้กับบุคคลอื่นที่ไม่ใช่ลูกหนี้ เว้นแต่บุคคลนั้นจะเซ็นสัญญาเป็น <b>ผู้ค้ำประกัน</b> หรือเป็นบุคคลที่ลูกหนี้ระบุชื่อไว้เป็นลายลักษณ์อักษรให้ติดต่อเพื่อทวงถามหนี้ได้เท่านั้น' },
+            { id: 2, qacat: '1', catName: 'หมวด 1: บุคคลที่สาม & ผู้ค้ำ', keys: ['ภรรยา', 'รับสายแทน', 'มีเรื่องอะไร', 'โทรมาจากไหน'], q: '2. ถ้าโทรไปเบอร์ลูกหนี้ แต่พ่อแม่หรือภรรยารับสายแทน แล้วถามว่า "โทรมาจากไหน มีเรื่องอะไร" ต้องตอบยังไง?', a: 'แจ้งได้แค่ <b>ชื่อ-นามสกุลพนักงาน และชื่อบริษัท เกรียงธุรกิจ จำกัด</b> แล้วขอเรียนสายลูกหนี้หรือฝากเบอร์ติดต่อกลับ <b>ห้ามบอกเด็ดขาดว่าโทรมาทวงหนี้หรือลูกหนี้ค้างชำระ</b> เพราะผิดทั้ง พ.ร.บ.ทวงถามหนี้ มาตรา 11(3) และ PDPA' },
+            { id: 3, qacat: '1', catName: 'หมวด 1: บุคคลที่สาม & ผู้ค้ำ', keys: ['ถามเอง', 'ค้างเท่าไหร่', 'จะจ่ายแทน', 'บิดาถาม'], q: '3. กรณีลงพื้นที่หรือโทรไปเจอบิดา/ญาติของลูกหนี้ แล้วญาติถามเองว่า "ลูกหนี้ค้างเท่าไหร่ จะจ่ายหนี้แทนให้" บอกยอดได้ไหม?', a: '<b>ยังบอกยอดหนี้ไม่ได้ทันทีครับ</b> เพราะตามกฎหมายถือว่าบุคคลอื่นยังไม่เกี่ยวข้อง เว้นแต่จะติดต่อให้ตัวลูกหนี้รับทราบและยินยอมให้เปิดเผยข้อมูล หรือให้ญาติประสานให้ลูกหนี้มายืนยันตัวตนกับเจ้าหน้าที่ก่อน' },
+            { id: 4, qacat: '1', catName: 'หมวด 1: บุคคลที่สาม & ผู้ค้ำ', keys: ['หัวหน้า', 'ที่ทำงาน', 'hr', 'ฝ่ายบุคคล', 'เพื่อนร่วมงาน'], q: '4. โทรไปหาหัวหน้างานหรือฝ่ายบุคคล (HR) ที่ทำงานของลูกหนี้ เพื่อให้ช่วยตามลูกหนี้มาจ่ายหนี้ ทำได้ไหม?', a: '<b>ไม่ได้ครับ</b> การแจ้งหัวหน้างานหรือเพื่อนร่วมงานให้รู้ว่าลูกหนี้ค้างชำระ ถือเป็นการเปิดเผยความเป็นหนี้และทำให้เสียชื่อเสียง ผิดมาตรา 11(3) และ 11(6) แต่สามารถโทรสอบถามกับ HR ได้แค่ว่า <i>"คุณ [ชื่อลูกหนี้] ยังทำงานอยู่ที่นี่ไหม / ขอช่องทางติดต่อ"</i> โดยต้องแจ้งชื่อตัวเราและห้ามพูดเรื่องหนี้' },
+            { id: 5, qacat: '1', catName: 'หมวด 1: บุคคลที่สาม & ผู้ค้ำ', keys: ['ขายต่อ', 'คนอื่นใช้', 'คนซื้อต่อ', 'เอารถไปใช้'], q: '5. ลูกหนี้บอกว่า "เอารถไปให้คนอื่นใช้แล้ว ให้ไปทวงกับคนนั้นแทน" เราโทรไปทวงกับคนใช้รถคนใหม่ได้ไหม?', a: '<b>ทวงค่างวดกับคนซื้อต่อไม่ได้ครับ</b> เพราะคู่สัญญาตามกฎหมายยังเป็นลูกหนี้คนเดิม และผู้ซื้อต่อถือเป็นบุคคลที่สาม หากไปทวงหนี้กับเขาจะผิดมาตรา 8 ทันที (ทำได้เพียงประสานงานเรื่องติดตามทรัพย์สิน/ตรวจสอบที่อยู่รถตามขั้นตอนกฎหมาย)' },
+            { id: 6, qacat: '1', catName: 'หมวด 1: บุคคลที่สาม & ผู้ค้ำ', keys: ['นิติบุคคล', 'บริษัท', 'หจก'], q: '6. ลูกหนี้ที่เป็นนิติบุคคล (เช่น บริษัท หจก.) ได้รับความคุ้มครองตาม พ.ร.บ.การทวงถามหนี้ไหม?', a: '<b>ไม่ได้รับความคุ้มครองครับ</b> เพราะ "ลูกหนี้" ตาม พ.ร.บ.นี้หมายถึง <b>บุคคลธรรมดา</b> เท่านั้น (รวมถึงบุคคลธรรมดาที่เซ็นค้ำประกันให้บริษัทด้วย แต่ตัวบริษัทที่เป็นนิติบุคคลไม่อยู่ในนิยามลูกหนี้ตาม พ.ร.บ.นี้)' },
+            { id: 7, qacat: '1', catName: 'หมวด 1: บุคคลที่สาม & ผู้ค้ำ', keys: ['เสียชีวิต', 'ตาย', 'ทายาท', 'มรดก'], q: '7. กรณีผู้กู้เสียชีวิต เราโทรไปทวงหนี้กับทายาทได้ไหม?', a: 'ทายาทยังไม่ใช่ลูกหนี้โดยตรงจนกว่าจะรับมรดก การติดต่อทายาทจึงต้องระมัดระวัง <b>ห้ามข่มขู่หรือบังคับให้ทายาทควักเงินส่วนตัวจ่ายแทน</b> ต้องชี้แจงตามขั้นตอนการจัดการมรดกหรือการส่งมอบหลักประกันคืนตามเงื่อนไขของผู้ว่าจ้าง (เช่น AutoX ขั้นตอน 1.4)' },
+
+            { id: 8, qacat: '2', catName: 'หมวด 2: เวลา & ความถี่', keys: ['กี่โมง', 'เวลาโทร', 'วันหยุด', 'เสาร์', 'อาทิตย์'], q: '8. โทรทวงหนี้ได้กี่โมงถึงกี่โมง และวันหยุดราชการโทรได้ถึงกี่โมง?', a: 'วันจันทร์–ศุกร์ โทรได้เวลา <b>08:00–20:00 น.</b> ส่วนวันหยุดราชการ (เสาร์, อาทิตย์, นักขัตฤกษ์) โทรได้เวลา <b>08:00–18:00 น.</b> นอกเหนือเวลานี้ถือว่าผิดกฎหมายทันที แม้จะพูดจาสุภาพก็ตาม' },
+            { id: 9, qacat: '2', catName: 'หมวด 2: เวลา & ความถี่', keys: ['1 ครั้ง', 'กี่ครั้ง', 'ไม่รับสาย', 'ความถี่'], q: '9. คำว่า "ติดต่อได้ไม่เกินวันละ 1 ครั้ง" นับตอนกดโทรออก หรือนับตอนลูกค้าคุยด้วย?', a: 'นับเมื่อ <b>ติดต่อลูกหนี้ได้จริง</b> (คุยกับลูกหนี้แล้ว) ครับ ถ้าโทรไปแล้วไม่รับสาย สายไม่ว่าง หรือยังไม่ได้คุยกับตัวลูกหนี้ ยังไม่นับว่าครบ 1 ครั้ง' },
+            { id: 10, qacat: '2', catName: 'หมวด 2: เวลา & ความถี่', keys: ['ขอวางสาย', 'โทรใหม่', 'หลังเลิกงาน', 'โทรซ้ำ'], q: '10. ถ้าโทรติดลูกหนี้แล้ว แต่ลูกหนี้บอกว่า "ตอนนี้ยุ่งอยู่ ขอวางสายก่อน เดี๋ยวโทรใหม่หลัง 5 โมงเย็น" เราโทรซ้ำตอน 5 โมงเย็นได้ไหม?', a: '<b>โทรได้ครับ</b> เพราะถือว่าลูกหนี้เป็นฝ่ายขอให้ติดต่อกลับในเวลาอื่นของวันนั้นเอง แต่ต้องไม่เกิน 20:00 น. (หรือ 18:00 น. ในวันหยุด)' },
+            { id: 11, qacat: '2', catName: 'หมวด 2: เวลา & ความถี่', keys: ['ส่งข้อความ', 'sms', 'facebook', 'แชท'], q: '11. ส่งข้อความทาง LINE, SMS หรือ Facebook Messenger หาลูกหนี้ นับเป็น 1 ครั้งต่อวันไหม และส่งเกิน 2 ทุ่มได้ไหม?', a: '<b>นับเป็น 1 ครั้งต่อวันเหมือนกันครับ</b> และต้องส่งภายในเวลาที่กฎหมายกำหนดเท่านั้น (จ-ศ 08:00–20:00 น. / วันหยุด 08:00–18:00 น.) ห้ามส่งข้อความทวงหนี้ตอนกลางคืนเด็ดขาด' },
+            { id: 12, qacat: '2', catName: 'หมวด 2: เวลา & ความถี่', keys: ['ยังไม่ถึงกำหนด', 'ล่วงหน้า', 'due date'], q: '12. ลูกหนี้ยังไม่ถึงวันครบกำหนดชำระ (Due Date) เราโทรไปเตือนก่อนล่วงหน้าได้ไหม?', a: 'โทรแจ้งเตือนได้ครับ แต่ตามความเห็นคณะกรรมการกฤษฎีกา การกระทำใดๆ เพื่อให้ลูกหนี้ชำระหนี้ (แม้ยังไม่ถึงกำหนด) ก็นับเป็นการทวงถามหนี้ จึงต้องปฏิบัติตาม พ.ร.บ.ทวงหนี้ทุกข้อ (ถูกตัว ถูกที่ ถูกเวลา ถูกวิธี)' },
+            { id: 13, qacat: '2', catName: 'หมวด 2: เวลา & ความถี่', keys: ['ล่วงเลย', '20.30', '2 ทุ่มครึ่ง', '19.45'], q: '13. ถ้าทีมลงพื้นที่อยู่กับลูกค้าตั้งแต่ 19:45 น. แล้วเจรจารับรถคืนล่วงเลยไปถึง 20:30 น. ผิด พ.ร.บ. ไหม?', a: 'หากเริ่มติดต่อและแสดงตัวก่อนเวลา 20:00 น. และเป็นการดำเนินการรับมอบรถตามความยินยอมของลูกค้าอย่างต่อเนื่องโดยไม่มีการข่มขู่ มักไม่ถือเป็นการฝ่าฝืนเจตนารมณ์เรื่องเวลาเริ่มต้นติดต่อ แต่ในทางปฏิบัติ <b>ควรหลีกเลี่ยงการเจรจาหลัง 20:00 น.</b> และบันทึกเวลา/คลิปหลักฐานให้ชัดเจนเพื่อป้องกันข้อร้องเรียน' },
+
+            { id: 14, qacat: '3', catName: 'หมวด 3: สถานที่ & เอกสาร', keys: ['กลุ่ม line', 'คอมเมนต์', 'โพสต์', 'ประจาน'], q: '14. ส่งข้อความทวงหนี้เข้าไปใน "กลุ่ม LINE หมู่บ้าน" หรือคอมเมนต์ใต้โพสต์ Facebook ลูกหนี้ ได้ไหม?', a: '<b>ห้ามเด็ดขาดครับ</b> ถือเป็นการประจานและเปิดเผยความเป็นหนี้ต่อบุคคลอื่น ผิดมาตรา 11(3) และ 11(6) มีโทษจำคุกไม่เกิน 1 ปี หรือปรับไม่เกิน 100,000 บาท หรือทั้งจำทั้งปรับ' },
+            { id: 15, qacat: '3', catName: 'หมวด 3: สถานที่ & เอกสาร', keys: ['ซองจดหมาย', 'ไปรษณียบัตร', 'หน้าซอง'], q: '15. ส่งจดหมายแจ้งเตือนไปที่บ้านลูกหนี้ บนหน้าซองจดหมายพิมพ์คำว่า "ฝ่ายเร่งรัดหนี้สิน" หรือ "ทวงถามหนี้" ได้ไหม?', a: '<b>ไม่ได้ครับ</b> ตามมาตรา 11(4) และ 11(5) ห้ามใช้ไปรษณียบัตร เอกสารเปิดผนึก หรือข้อความ/โลโก้บนซองจดหมายที่ทำให้คนอื่นเห็นแล้วรู้ทันทีว่าเป็นการทวงหนี้ (แม้ลูกหนี้จะเป็นบริษัทก็ตาม)' },
+            { id: 16, qacat: '3', catName: 'หมวด 3: สถานที่ & เอกสาร', keys: ['ที่อยู่ใหม่', 'สืบทราบ', 'ทะเบียนบ้าน'], q: '16. สืบทราบที่อยู่ใหม่ของลูกหนี้ (ไม่ได้ระบุในสัญญา) เราส่งคนไปติดตามหนี้ที่อยู่ใหม่ได้ไหม?', a: 'ตามมาตรา 9 วรรค 1 ต้องติดต่อตามสถานที่ที่ลูกหนี้ระบุไว้ เว้นแต่ติดต่อไม่ได้และได้พยายามตามสมควรแล้ว จึงจะติดต่อตามภูมิลำเนาตามทะเบียนบ้านหรือสถานที่อื่นที่สืบทราบได้ แต่ต้องขอคุยเป็นส่วนตัวและไม่เปิดเผยเรื่องหนี้ต่อคนรอบข้าง' },
+            { id: 17, qacat: '3', catName: 'หมวด 3: สถานที่ & เอกสาร', keys: ['อ้างอิง', 'ปฏิเสธ', 'อย่าโทรมาอีก'], q: '17. บุคคลที่ 3 ที่ลูกหนี้เคยให้เบอร์ไว้เป็นบุคคลอ้างอิง โทรไปแล้วเขาปฏิเสธว่า "ไม่เกี่ยวข้อง อย่าโทรมาอีก" เราโทรหาเขาได้อีกไหม?', a: '<b>ห้ามโทรซ้ำอีกครับ</b> เพราะเมื่อบุคคลนั้นปฏิเสธแล้ว หากฝืนโทรไปอีกจะเข้าข่ายก่อความเดือดร้อนรำคาญและผิดมาตรา 8' },
+
+            { id: 18, qacat: '4', catName: 'หมวด 4: ข้อห้าม & PDPA', keys: ['ติดคุก', 'ขู่', 'คดีอาญา'], q: '18. พูดขู่ลูกหนี้ว่า "ถ้าไม่จ่ายภายในวันนี้ จะส่งเรื่องฟ้องและติดคุกแน่นอน" ผิดกฎหมายข้อไหน?', a: 'ผิดมาตรา 12(3) <b>การทวงหนี้ในลักษณะเป็นเท็จหรือทำให้เข้าใจผิด</b> (เพราะคดีผิดนัดชำระหนี้บัตรเครดิต/เช่าซื้อเป็นคดีแพ่ง ไม่ใช่คดีอาญาที่ติดคุก) ห้ามพูดคำว่า "ติดคุก" เด็ดขาด' },
+            { id: 19, qacat: '4', catName: 'หมวด 4: ข้อห้าม & PDPA', keys: ['ทนาย', 'ฝ่ายกฎหมาย', 'ศาล', 'แอบอ้าง'], q: '19. พูดว่า "ผมโทรมาจากฝ่ายกฎหมาย / สำนักงานทนายความ" ทั้งที่เป็นพนักงานบริษัททวงถามหนี้ ผิดไหม?', a: '<b>ผิดมาตรา 12(2) ครับ</b> ห้ามทำให้ลูกหนี้เข้าใจผิดว่าเป็นการติดต่อจากทนายความ สำนักงานทนายความ ศาล หรือเจ้าหน้าที่รัฐ ต้องแนะนำตัวในนาม <b>บริษัท เกรียงธุรกิจ จำกัด</b> เท่านั้น' },
+            { id: 20, qacat: '4', catName: 'หมวด 4: ข้อห้าม & PDPA', keys: ['เครดิตบูโร', 'แบล็กลิสต์', 'ncb'], q: '20. พูดว่า "ถ้าไม่จ่าย เราจะแจ้งเครดิตบูโรให้ติดแบล็กลิสต์ทันที" ผิดกฎหมายไหม?', a: 'ผิดมาตรา 12(4) ครับ ห้ามทำให้เข้าใจผิดว่าผู้ทวงถามหนี้ดำเนินการให้บริษัทข้อมูลเครดิต (NCB) หรือรับจ้างบริษัทข้อมูลเครดิต' },
+            { id: 21, qacat: '4', catName: 'หมวด 4: ข้อห้าม & PDPA', keys: ['ด่า', 'คำหยาบ', 'โมโห', 'ดูหมิ่น'], q: '21. ลูกหนี้ด่าทอด้วยคำหยาบคายใส่เรา เราด่าสวนกลับไปได้ไหม?', a: '<b>ไม่ได้เด็ดขาดครับ</b> ตามมาตรา 11(2) ห้ามใช้วาจาหรือภาษาที่เป็นการดูหมิ่นลูกหนี้ หากลูกค้าอารมณ์ร้อนให้ใช้หลัก <b>Mind (SMILE)</b> ตั้งสติ ฟังให้จบ หรือขออนุญาตพักสายแล้วแจ้งหัวหน้าทีม' },
+            { id: 22, qacat: '4', catName: 'หมวด 4: ข้อห้าม & PDPA', keys: ['แคปหน้าจอ', 'line ส่วนตัว', 'ถ่ายรูปหน้าจอ'], q: '22. แคปหน้าจอข้อมูลยอดหนี้และเบอร์โทรลูกหนี้ส่งเข้า LINE ส่วนตัว เพื่อเอาไว้โทรตามงานต่อที่บ้าน ผิด PDPA ไหม?', a: '<b>ผิด PDPA เต็มๆ ครับ</b> เพราะข้อมูลลูกหนี้ต้องอยู่ในระบบบริษัทเท่านั้น ห้ามนำออกนอกระบบ ห้ามส่งเข้า LINE ส่วนตัว และห้ามถ่ายภาพหน้าจอ มีโทษอาญาตามมาตรา 80 จำคุกไม่เกิน 6 เดือน หรือปรับไม่เกิน 500,000 บาท' },
+            { id: 23, qacat: '4', catName: 'หมวด 4: ข้อห้าม & PDPA', keys: ['ยืนยันตัวตน', 'verify', 'วันเดือนปีเกิด'], q: '23. โทรติดลูกหนี้แล้ว ต้องถามอะไรเพื่อยืนยันตัวตน (Verify) ก่อนแจ้งยอดค้างชำระ?', a: 'ต้องถามข้อมูลส่วนบุคคลเพื่อยืนยันตัวตนตามเกณฑ์ของผู้ว่าจ้าง (เช่น <b>วันเดือนปีเกิด</b> หรือ <b>เลขท้ายบัตรประชาชน 4 ตัว</b> หรือ <b>ที่อยู่จัดส่งเอกสาร</b>) เมื่อยืนยันถูกต้องแล้วจึงแจ้งรายละเอียดยอดหนี้ได้' },
+            { id: 24, qacat: '4', catName: 'หมวด 4: ข้อห้าม & PDPA', keys: ['กรรมการผู้จัดการ', 'ผู้บริหาร', 'มาตรา 43'], q: '24. ถ้าพนักงานทำผิด พ.ร.บ.ทวงถามหนี้ กรรมการผู้จัดการของบริษัทต้องรับผิดด้วยไหม?', a: '<b>ต้องรับผิดด้วยครับ</b> ตามมาตรา 43 หากการกระทำความผิดของบริษัทเกิดจากการสั่งการ หรือการไม่สั่งการ/ละเลยหน้าที่ของกรรมการผู้จัดการ กรรมการผู้จัดการต้องรับโทษตามที่กฎหมายกำหนดเช่นเดียวกับนิติบุคคล' },
+
+            { id: 25, qacat: '5', catName: 'หมวด 5: ปิดบัญชี & คืนรถ', keys: ['สคบ', 'ส่วนลดปิดบัญชี', '60%', '70%', '100%'], q: '25. ลูกค้าเช่าซื้อรถยนต์ขอจ่ายเงินก้อนปิดบัญชีครั้งเดียว (ตามประกาศ สคบ.) จะได้ส่วนลดดอกเบี้ยเท่าไหร่?', a: 'คำนวณจากดอกเบี้ยที่ยังไม่ถึงกำหนดชำระ แบ่งตามงวดที่ผ่อนมาแล้ว:<br>• ผ่อนมา <b>ไม่เกิน 1/3</b> ของสัญญา -> ลดดอกเบี้ยอย่างน้อย <b>60%</b><br>• ผ่อนมา <b>1/3 ถึง 2/3</b> ของสัญญา -> ลดดอกเบี้ยอย่างน้อย <b>70%</b><br>• ผ่อนมา <b>เกินกว่า 2/3</b> ของสัญญา -> ลดดอกเบี้ย <b>100% (ทั้งหมด)</b>' },
+            { id: 26, qacat: '5', catName: 'หมวด 5: ปิดบัญชี & คืนรถ', keys: ['คืนรถ', 'หนี้จะจบ', 'ส่วนต่าง', 'ประมูล'], q: '26. ลูกค้าถามว่า "ถ้าไม่มีเงินจ่ายแล้ว ขอเอารถมาคืนที่บริษัท หนี้จะจบเลยไหม?" ต้องตอบยังไง?', a: '<b>ห้ามรับปากว่าหนี้จะจบ 100% ทันทีครับ</b> ต้องอธิบายตามความจริงว่า เมื่อส่งมอบรถคืนแล้ว บริษัทจะนำรถออกประมูลขายทอดตลาด หากขายได้เงินมากกว่ายอดหนี้คงค้างจะคืนเงินส่วนเกินให้ลูกค้า แต่หากขายได้น้อยกว่ายอดหนี้ ลูกค้ายังต้องรับผิดชอบส่วนต่าง (ขาดทุน/Loss) ตามสัญญาและกฎหมาย' },
+            { id: 27, qacat: '5', catName: 'หมวด 5: ปิดบัญชี & คืนรถ', keys: ['หมายศาล', 'ทนายแนะนำ', 'สมัครใจ'], q: '27. ลูกค้าอ้างทนายแนะนำว่า "ต้องมีหมายศาลมาก่อนถึงจะคืนรถได้" จริงไหม?', a: 'กรณีลูกค้า <b>สมัครใจส่งมอบรถคืน</b> เพื่อลดภาระหนี้และค่าใช้จ่ายทางคดี สามารถทำบันทึกส่งมอบรถคืนได้โดยไม่ต้องรอหมายศาลครับ แต่หากลูกค้าไม่ยินยอมคืน พนักงานหรือทีมลงพื้นที่ไม่สามารถบังคับยึดรถโดยพลการได้ ต้องให้ฝ่ายกฎหมายยื่นฟ้องศาลตามขั้นตอน' },
+            { id: 28, qacat: '5', catName: 'หมวด 5: ปิดบัญชี & คืนรถ', keys: ['ตกงาน', 'ค้าง 2 งวด', 'เสนอโครงการ'], q: '28. พอร์ต AutoX (เงินไชโย) ลูกค้าค้างชำระ 2 งวด บอกว่าตกงานชั่วคราว เสนอโครงการอะไรได้บ้าง?', a: 'เสนอโครงการ <b>ปิดปรับ (APCA)</b> (สำหรับค้างไม่เกิน 90 วัน) หรือ <b>ผ่อนชำระค่างวดแบบขั้นบันได (Step Up Payment)</b> (ค้างไม่เกิน 180 วัน) เพื่อช่วยลดค่างวดและยืดระยะเวลาผ่อนตามความสามารถในการชำระ' },
+            { id: 29, qacat: '5', catName: 'หมวด 5: ปิดบัญชี & คืนรถ', keys: ['hair cut', 'อนุมัติ', 'oa sup'], q: '29. พอร์ต AutoX ลูกค้าตกลงขอส่วนลดปิดบัญชี (Hair Cut) พนักงานแจ้งยอดลดแล้วให้ลูกค้าโอนเงินได้เลยไหม?', a: '<b>ยังให้โอนไม่ได้ครับ</b> ต้องทำแบบฟอร์มขออนุมัติจาก <b>OA Supervisor</b> ก่อนทุกครั้ง (ส่งก่อน 16:00 น.) เมื่อได้รับอนุมัติและส่งเอกสารเงื่อนไขให้ลูกค้าเซ็นแล้ว จึงแจ้งให้ลูกค้าชำระเงินภายในเดือนที่อนุมัติ' },
+            { id: 30, qacat: '5', catName: 'หมวด 5: ปิดบัญชี & คืนรถ', keys: ['ไม่มั่นใจ', 'ตอบไม่ได้', 'ปรึกษาใคร'], q: '30. พนักงานใหม่รับสายหรือเจอเคสที่ตอบไม่ได้ ไม่มั่นใจว่าพูดไปแล้วจะผิดกฎหมายไหม ควรทำอย่างไร?', a: '<b>หยุดการให้ข้อมูลที่เสี่ยงทันที</b> ขออนุญาตลูกค้าตรวจสอบข้อมูลแล้วติดต่อกลับ จากนั้นรีบปรึกษา <b>พี่พิงค์ (Admin), พี่นิสา หรือ พี่ตาล</b> (หรือพี่ๆ ในทีม <b>พี่บุ๊ค, พี่สกาย, พี่ทิว, พี่ยิม</b>) ก่อนโทรกลับหาลูกค้าทุกครั้งครับ' },
+
+            { id: 31, qacat: '6', catName: 'หมวด 6: กฎหมายเช่าซื้อ & สคบ.', keys: ['บอกเลิกสัญญา', '3 งวด', '30 วัน'], q: '31. ลูกหนี้เช่าซื้อรถยนต์ต้องค้างชำระกี่งวด ผู้ให้เช่าซื้อถึงจะมีสิทธิบอกเลิกสัญญาตามประกาศ สคบ.?', a: 'ต้องผิดนัดชำระค่าเช่าซื้อรายงวด <b>3 งวดติดๆ กัน</b> และผู้ให้เช่าซื้อต้องมีหนังสือบอกกล่าวให้ชำระหนี้ภายในเวลาอย่างน้อย <b>30 วัน</b> นับแต่วันที่ลูกหนี้ได้รับหนังสือ เมื่อพ้นกำหนดแล้วลูกหนี้ยังละเลยจึงจะบอกเลิกสัญญาได้' },
+            { id: 32, qacat: '6', catName: 'หมวด 6: กฎหมายเช่าซื้อ & สคบ.', keys: ['ยึดรถคืน', 'ประมูลขาย', 'ซื้อคืนก่อน', '20 วัน'], q: '32. หลังยึดรถคืนมาแล้ว ก่อนนำรถออกประมูลขาย บริษัทต้องแจ้งผู้เช่าซื้อและผู้ค้ำประกันล่วงหน้ากี่วัน?', a: 'ต้องมีหนังสือแจ้งผู้เช่าซื้อและผู้ค้ำประกันทราบล่วงหน้า <b>ไม่น้อยกว่า 30 วัน</b> เพื่อให้ผู้เช่าซื้อใช้สิทธิซื้อคืนก่อนภายใน <b>20 วัน</b> (ตามมูลหนี้ส่วนที่ขาดและต้องให้ส่วนลดตามเกณฑ์) หากผู้เช่าไม่ใช้สิทธิ ให้ผู้ค้ำประกันใช้สิทธินั้นได้' },
+            { id: 33, qacat: '6', catName: 'หมวด 6: กฎหมายเช่าซื้อ & สคบ.', keys: ['เบี้ยปรับ', '5%', 'ร้อยละ 5'], q: '33. กฎหมายกำหนดให้คิดเบี้ยปรับผิดนัดชำระหนี้เช่าซื้อได้สูงสุดไม่เกินร้อยละเท่าไหร่ต่อปี?', a: 'ห้ามคิดเบี้ยปรับผิดนัดชำระเกินกว่า <b>อัตราร้อยละ 5 ต่อปี</b> โดยคำนวณจากฐานยอดเงินค่างวดที่ผิดนัดชำระเท่านั้น' },
+            { id: 34, qacat: '6', catName: 'หมวด 6: กฎหมายเช่าซื้อ & สคบ.', keys: ['สวัสดิการ', 'พนักงานธนาคาร'], q: '34. พนักงานธนาคารใช้สวัสดิการกู้เงินของธนาคารแล้วค้างชำระ เจ้าหน้าที่ติดตามหนี้ต้องปฏิบัติตาม พ.ร.บ.ทวงถามหนี้ไหม?', a: '<b>ต้องปฏิบัติตาม พ.ร.บ.ทวงถามหนี้ทุกประการครับ</b> ไม่ว่าจะเป็นหนี้สวัสดิการพนักงานหรือหนี้ลูกค้าทั่วไป เพราะถือเป็นหนี้ของบุคคลธรรมดาที่ได้รับความคุ้มครองตามกฎหมาย' },
+            { id: 35, qacat: '6', catName: 'หมวด 6: กฎหมายเช่าซื้อ & สคบ.', keys: ['ยืมเงินส่วนตัว', 'น้องชาย', 'ดาวน์รถ'], q: '35. นายแดงให้เพื่อนหรือน้องชายยืมเงินส่วนตัวไปดาวน์รถ แล้วค้างชำระ ต้องปฏิบัติตาม พ.ร.บ.ทวงถามหนี้ไหม?', a: '<b>ต้องปฏิบัติครับ</b> เพราะแม้ไม่ใช่สถาบันการเงิน แต่เป็นการทวงถามหนี้จากลูกหนี้ที่เป็นบุคคลธรรมดา จึงอยู่ภายใต้บังคับของ พ.ร.บ.การทวงถามหนี้ พ.ศ. 2558 เช่นเดียวกัน' },
+            { id: 36, qacat: '6', catName: 'หมวด 6: กฎหมายเช่าซื้อ & สคบ.', keys: ['โทษสูงสุด', 'จำคุก 5 ปี', 'ความรุนแรง'], q: '36. ฝ่าฝืนทวงถามหนี้แบบข่มขู่ ใช้ความรุนแรง หรือทำให้เสียชื่อเสียง มีโทษสูงสุดตามกฎหมายเท่าไหร่?', a: 'มีโทษ <b>จำคุกสูงสุดไม่เกิน 5 ปี</b> หรือปรับไม่เกิน 500,000 บาท หรือทั้งจำทั้งปรับ และทำให้ธนาคาร/ลีสซิ่งผู้ว่าจ้างสามารถตัดพอร์ตงานของบริษัทได้ทันที' },
+            { id: 37, qacat: '6', catName: 'หมวด 6: กฎหมายเช่าซื้อ & สคบ.', keys: ['ซองจดหมายบริษัท', 'ปกปิดชื่อ'], q: '37. กรณีลูกหนี้เป็นบริษัท (นิติบุคคล) บนซองจดหมายทวงหนี้ของบริษัท OA ยังต้องปกปิดชื่อหรือสัญลักษณ์ที่สื่อว่าเป็นการทวงหนี้ไหม?', a: 'แม้ตัวลูกหนี้จะเป็นนิติบุคคล แต่แนวปฏิบัติที่ปลอดภัยที่สุดตามมาตรฐาน OA และ PDPA คือ <b>ควรหลีกเลี่ยงข้อความหรือสัญลักษณ์บนหน้าซองที่สื่อให้บุคคลภายนอกรู้ว่าเป็นการทวงถามหนี้</b> เพื่อป้องกันข้อร้องเรียนและการเปิดเผยข้อมูลต่อบุคคลที่สาม' },
+            { id: 38, qacat: '6', catName: 'หมวด 6: กฎหมายเช่าซื้อ & สคบ.', keys: ['จ่ายเช็ค', 'เช็คเด้ง', 'มาตรา 13'], q: '38. ลูกหนี้บอกว่า "จ่ายเช็คให้แทนได้ไหม" ทั้งที่รู้ว่าในบัญชีไม่มีเงิน พนักงานควรแนะนำให้ลูกหนี้ออกเช็คไหม?', a: '<b>ห้ามจูงใจหรือบังคับเด็ดขาดครับ</b> ตามมาตรา 13 ห้ามจูงใจให้ลูกหนี้ออกเช็คทั้งที่รู้ว่าลูกหนี้อยู่ในฐานะที่ไม่สามารถชำระหนี้ได้ เพราะจะทำให้ลูกหนี้มีความผิดทางอาญาตาม พ.ร.บ.เช็ค' },
+
+            { id: 39, qacat: '7', catName: 'หมวด 7: ความปลอดภัยข้อมูล PDPA', keys: ['ลืมล็อกหน้าจอ', 'ส่งผิดคน', 'ข้อมูลรั่ว'], q: '39. หากพนักงานเปิดระบบแล้วลืมล็อกหน้าจอคอมพิวเตอร์ตอนลุกไปเข้าห้องน้ำ หรือเผลอส่งข้อมูลลูกค้าผิดคน ต้องทำอย่างไร?', a: 'ต้องรีบแจ้งหัวหน้าทีม (<b>พี่พิงค์ / พี่นิสา / พี่ตาล</b> หรือผู้บริหาร) ทันทีเพื่อประเมินความเสี่ยงและระงับเหตุตามขั้นตอน PDPA เพราะหากข้อมูลรั่วไหลพนักงานมีโทษทางอาญา (มาตรา 80) จำคุกไม่เกิน 6 เดือน หรือปรับไม่เกิน 500,000 บาท และบริษัทอาจถูกปรับสูงสุด 5 ล้านบาท' },
+            { id: 40, qacat: '7', catName: 'หมวด 7: ความปลอดภัยข้อมูล PDPA', keys: ['จบงาน', 'เก็บไฟล์', 'ทำลายเอกสาร'], q: '40. จบงานหรือหมดรอบการติดตามหนี้ของลูกหนี้รายนั้นแล้ว เก็บไฟล์รายชื่อหรือเบอร์โทรไว้ในคอมพิวเตอร์ส่วนตัวได้ไหม?', a: '<b>ไม่ได้ครับ</b> ตามหลัก PDPA (Period) ใช้ข้อมูลได้เฉพาะช่วงที่ได้รับมอบหมายเท่านั้น เมื่อจบงานหรือคืนงานแล้วห้ามเก็บไฟล์ไว้ในเครื่องหรือมือถือส่วนตัว และต้องทำลายเอกสารตามขั้นตอน' },
+            { id: 41, qacat: '7', catName: 'หมวด 7: ความปลอดภัยข้อมูล PDPA', keys: ['บัญชีส่วนตัว', 'โอนฝากจ่าย', 'ช่องทางชำระ'], q: '41. ลูกหนี้ขอเลขบัญชีส่วนตัวของพนักงานเพื่อโอนเงินค่างวดฝากจ่ายแทน ทำได้ไหม?', a: '<b>ห้ามเด็ดขาดครับ</b> พนักงานห้ามรับโอนเงินเข้าบัญชีส่วนตัวทุกกรณี ต้องให้ลูกหนี้ชำระผ่านช่องทางของสถาบันการเงินผู้ว่าจ้างเท่านั้น (เช่น แอปเงินไชโย, บาร์โค้ด/QR Code ใบแจ้งหนี้, เคาน์เตอร์เซอร์วิส, Big C, Lotus\'s หรือสาขาของบริษัท)' },
+            { id: 42, qacat: '7', catName: 'หมวด 7: ความปลอดภัยข้อมูล PDPA', keys: ['มอบอำนาจหลายทอด', 'sam', 'ttb'], q: '42. ในการแนะนำตัวกรณีรับมอบอำนาจหลายทอด (เช่น SAM มอบอำนาจให้ TTB และ TTB มอบอำนาจให้ KBIZ) ต้องพูดแนะนำตัวยังไง?', a: 'ต้องแจ้งชื่อ-นามสกุลจริงของพนักงาน แจ้งชื่อ <b>บริษัท เกรียงธุรกิจ จำกัด</b> และระบุสายการรับมอบอำนาจให้ชัดเจน เช่น <i>"ติดต่อจากบริษัท เกรียงธุรกิจ จำกัด ได้รับมอบอำนาจจากธนาคารทีเอ็มบีธนชาต (ในฐานะผู้รับมอบอำนาจจาก บริษัทบริหารสินทรัพย์สุขุมวิท)..."</i> ก่อนยืนยันตัวตน' },
+            { id: 43, qacat: '7', catName: 'หมวด 7: ความปลอดภัยข้อมูล PDPA', keys: ['ลบประวัติ', 'บูโร', '36 เดือน', '30-45 วัน'], q: '43. ลูกค้าถามว่า "ถ้าจ่ายปิดบัญชีหรือจ่ายค่างวดวันนี้ ประวัติในเครดิตบูโรจะลบหายไปทันทีเลยไหม?" ต้องตอบยังไง?', a: '<b>ห้ามรับปากว่าจะลบประวัติทันทีครับ</b> ต้องอธิบายตามความจริงว่า เมื่อชำระเงินครบถ้วนแล้ว สถาบันการเงินจะอัปเดตสถานะบัญชีในระบบเครดิตบูโรเป็น "ปิดบัญชี / ชำระหนี้เสร็จสิ้น" ในรอบการส่งข้อมูลถัดไป (ประมาณ 30–45 วัน) ส่วนประวัติการค้างชำระในอดีตจะยังคงแสดงตามรอบระยะเวลาการจัดเก็บข้อมูลของเครดิตบูโร (36 เดือน)' },
+
+            { id: 44, qacat: '8', catName: 'หมวด 8: AutoX & PDPA OA', keys: ['ผ่อง', 'ย้ายไฟแนนซ์', 'หน้า 18'], q: '44. ลูกค้า AutoX สนใจย้ายไฟแนนซ์ไปสถาบันการเงินใหม่ ("ผ่อง") พนักงานต้องขอเอกสารและประสานงานยังไง?', a: '1) ประสานงานเจ้าหน้าที่ที่เกี่ยวข้อง 2) แจ้งรายละเอียดรถให้ครบถ้วน 3) ขอ <b>สำเนาทะเบียนรถและหน้า 18</b> 4) ขอ <b>รูปรถรอบคัน</b> และแจ้งลูกค้าว่าจะมีเจ้าหน้าที่ติดต่อกลับไปแจ้งรายละเอียดเพิ่มเติม' },
+            { id: 45, qacat: '8', catName: 'หมวด 8: AutoX & PDPA OA', keys: ['บัตรเงินไชโย', 'อายัดบัตร', 'ตัดบัตร'], q: '45. ลูกค้า AutoX ขอคืนรถหลักประกัน พนักงานต้องแจ้งให้ลูกค้าทำอะไรกับ "บัตรเงินไชโย" ด้วย?', a: 'ต้องแจ้งให้ลูกค้า <b>อายัดบัตรเงินไชโยผ่าน Call Center และตัดทำลายบัตรต่อหน้าพนักงาน</b> ทุกครั้งในวันส่งมอบรถคืน (หากผู้คืนไม่ใช่ผู้กู้ หรือผู้กู้ไม่ยอมอายัดบัตร พนักงานต้องส่ง E-mail แจ้ง Branch Support เพื่ออายัดบัตรทันที)' },
+            { id: 46, qacat: '8', catName: 'หมวด 8: AutoX & PDPA OA', keys: ['ค่ารถยก', 'รถเสีย', 'ขับไม่ได้', 'ค่าน้ำมัน'], q: '46. ลูกค้า AutoX ขอคืนรถ แต่รถขับไม่ได้ (รถเสีย/อุบัติเหตุ) บริษัทออกค่ารถยกให้ได้ไหม?', a: '<b>ไม่ได้ครับ</b> ตามเงื่อนไข AutoX หลักประกันที่รับคืนต้องอยู่ในสภาพขับเคลื่อนได้พร้อมประมูลขาย หากรถขับเคลื่อนไม่ได้และมีค่าใช้จ่ายในการขนย้าย (ค่ารถยก/ค่าน้ำมัน) <b>ไม่สามารถเบิกค่าใช้จ่ายได้ทุกกรณี</b>' },
+            { id: 47, qacat: '8', catName: 'หมวด 8: AutoX & PDPA OA', keys: ['เอกสารปิดปรับ', 'เอกสาร tdr', 'ขสบ.11'], q: '47. กรณีลูกค้า AutoX ต้องการทำสัญญา "ปิดปรับ (APCA)" หรือ "ปรับปรุงโครงสร้างหนี้ (TDR)" ต้องเตรียมเอกสารอะไรบ้าง?', a: 'เตรียม 5 หมวดหลัก: 1) <b>ยืนยันตัวตน:</b> สำเนาบัตรประชาชนผู้กู้/ผู้ค้ำ 2) <b>หลักประกัน:</b> รูปถ่ายเล่มทะเบียน/โฉนด + รูปป้ายภาษี (รถบรรทุก/เกษตร) + ขสบ.11 (รถบรรทุก) 3) <b>รายได้:</b> ใบประเมินรายได้ 4) <b>อาชีพ:</b> ภาพถ่ายกิจการ + Time Stamp 5) <b>อื่นๆ:</b> เอกสารตาม Checklist (หากออกจากโครงการคุณสู้ เราช่วย ต้องมีใบออกจากโครงการด้วย)' },
+            { id: 48, qacat: '8', catName: 'หมวด 8: AutoX & PDPA OA', keys: ['ขั้นบันได', 'step up', '25%', '300 บาท'], q: '48. เงื่อนไขของโครงการ "ผ่อนชำระค่างวดแบบขั้นบันได (Step Up Payment)" ของ AutoX คิดค่างวดช่วงแรกยังไง?', a: 'สำหรับลูกค้าค้างชำระไม่เกิน 180 วัน (อายุผู้กู้รวมระยะเวลาผ่อนไม่เกิน 70 ปี):<br>• <b>งวดที่ 1–6:</b> จ่าย <b>25%</b> ของค่างวดใหม่ (จยย. ขั้นต่ำ 300 บ. / รถยนต์-โฉนด ขั้นต่ำ 500 บ.)<br>• <b>งวดที่ 7–18:</b> จ่าย <b>50%</b><br>• <b>งวดที่ 19–30:</b> จ่าย <b>70%</b><br>• <b>งวดที่ 31–42:</b> จ่าย <b>90%</b><br>• <b>งวดที่ 43 เป็นต้นไป:</b> จ่าย <b>100%</b> เต็มจำนวน' },
+            { id: 49, qacat: '8', catName: 'หมวด 8: AutoX & PDPA OA', keys: ['บันทึกเสียง', 'ขอความยินยอม', 'ฐานทางกฎหมาย', 'ควบคุมคุณภาพ'], q: '49. การบันทึกเสียงสนทนาและการนำข้อมูลลูกหนี้ไปใช้ ต้องแจ้งหรือขอความยินยอมตามหลัก PDPA อย่างไร?', a: 'ในฐานะที่บริษัทเป็น <b>ผู้ประมวลผลข้อมูลส่วนบุคคล (Data Processor)</b> การใช้ข้อมูลเพื่อติดตามทวงถามหนี้เป็นการดำเนินการตามคำสั่งและฐานทางกฎหมาย/สัญญาของผู้ควบคุมข้อมูล (ธนาคาร/ลีสซิ่ง) แต่พนักงานต้องแจ้งให้ลูกหนี้ทราบเรื่องการบันทึกเสียงสนทนาเพื่อควบคุมคุณภาพบริการตามมาตรฐานของผู้ว่าจ้าง และห้ามนำไฟล์เสียง ข้อมูลส่วนตัว หรือรายละเอียดหนี้ไปใช้เพื่อวัตถุประสงค์อื่นนอกเหนือจากงานที่ได้รับมอบหมายเด็ดขาด' },
+            { id: 50, qacat: '8', catName: 'หมวด 8: AutoX & PDPA OA', keys: ['มาตรา 40', 'มาตรา 41', 'ผู้ประมวลผลข้อมูล', 'ropa', 'dpo', 'มาตรา 86'], q: '50. กฎหมาย PDPA กำหนดหน้าที่สำคัญอะไรบ้างสำหรับ "ผู้ประมวลผลข้อมูลส่วนบุคคล" (บริษัทติดตามหนี้/OA) และมีบทลงโทษหากฝ่าฝืนอย่างไร?', a: 'ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล มาตรา 40 และ 41 ผู้ประมวลผลข้อมูลมีหน้าที่หลัก 3 ข้อ คือ:<br>1) เก็บรวบรวม ใช้ หรือเปิดเผยข้อมูลส่วนบุคคล <b>ตามคำสั่งที่ได้รับจากผู้ควบคุมข้อมูลเท่านั้น</b><br>2) จัดให้มี <b>มาตรการรักษาความมั่นคงปลอดภัยที่เหมาะสม</b> เพื่อป้องกันข้อมูลสูญหาย รั่วไหล หรือถูกเข้าถึงโดยมิชอบ<br>3) จัดทำและเก็บรักษา <b>บันทึกรายการกิจกรรมการประมวลผลข้อมูล (ROPA)</b> และจัดให้มีเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล (DPO)<br><i>(หากฝ่าฝืนมาตรา 40 มีโทษปรับทางปกครองตามมาตรา 86 สูงสุดไม่เกิน 3 ล้านบาท และหากพนักงานล่วงรู้ข้อมูลจากหน้าที่แล้วนำไปเปิดเผยโดยมิชอบ มีโทษอาญาตามมาตรา 80 จำคุกไม่เกิน 6 เดือน หรือปรับไม่เกิน 500,000 บาท)</i>' }
+        ];
+
+        // ---------------- 4. CHAT ENGINE ----------------
+        const chatMessages = document.getElementById('chat-messages');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+
+        function appendChatBubble(sender, htmlContent) {
+            const wrapper = document.createElement('div');
+            if (sender === 'user') {
+                wrapper.className = 'flex items-start justify-end gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="bg-autoxBlue-900 text-white rounded-2xl rounded-tr-none px-4 py-3 shadow max-w-xl text-sm">
+                        ${htmlContent}
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-autoxYellow-400 text-autoxBlue-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-1">เรา</div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-3';
+                wrapper.innerHTML = `
+                    <div class="w-9 h-9 rounded-full bg-autoxBlue-900 text-autoxYellow-400 font-bold text-xs flex items-center justify-center shrink-0 mt-1 shadow">KB</div>
+                    <div class="bg-white border-2 border-autoxBlue-100 rounded-2xl rounded-tl-none p-4 shadow-sm max-w-3xl text-sm text-slate-800 space-y-2">
+                        ${htmlContent}
+                    </div>
+                `;
+            }
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getKBBuddyResponse(question) {
+            const q = question.toLowerCase().trim();
+
+            // Check Commission & Pre-Write Off / OCPB Discount Tables
+            if (q.includes('ค่าคอม') || q.includes('commission') || q.includes('rollback') || q.includes('pre-write') || q.includes('ส่วนลดปิดบัญชี') || q.includes('ตาราง')) {
+                return `
+                    <div class="space-y-3">
+                        <span class="px-2.5 py-0.5 rounded bg-emerald-600 text-white text-xs font-bold">ตารางค่าคอมมิชชันใหม่ & ส่วนลดปิดบัญชี</span>
+                        <p class="font-bold text-autoxBlue-900">1. ตารางค่าคอมมิชชัน AutoX (เกณฑ์ใหม่ - กลุ่ม OS > 30K):</p>
+                        <div class="overflow-x-auto rounded-xl border border-slate-300">
+                            <table class="w-full text-[11px] sm:text-xs text-center border-collapse">
+                                <thead class="bg-autoxBlue-900 text-white">
+                                    <tr>
+                                        <th class="p-2 border border-autoxBlue-800">Bucket</th>
+                                        <th class="p-2 border border-autoxBlue-800">Tier 1</th>
+                                        <th class="p-2 border border-autoxBlue-800">Tier 2</th>
+                                        <th class="p-2 border border-autoxBlue-800">Tier 3</th>
+                                        <th class="p-2 border border-autoxBlue-800">Tier 4</th>
+                                        <th class="p-2 border border-autoxBlue-800">Tier 5</th>
+                                        <th class="p-2 border border-autoxBlue-800 bg-autoxYellow-400 text-autoxBlue-950">APCA</th>
+                                        <th class="p-2 border border-autoxBlue-800 bg-autoxYellow-400 text-autoxBlue-950">TDR/Step</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white font-body">
+                                    <tr><td class="p-1.5 border font-bold">B1</td><td class="p-1.5 border">&le;65% / <b>7%</b></td><td class="p-1.5 border">&gt;65-70% / <b>10%</b></td><td class="p-1.5 border">&gt;70-75% / <b>12%</b></td><td class="p-1.5 border">&gt;75-80% / <b>16%</b></td><td class="p-1.5 border">&gt;80% / <b>20%</b></td><td class="p-1.5 border font-bold text-emerald-700">250</td><td class="p-1.5 border">-</td></tr>
+                                    <tr class="bg-slate-50"><td class="p-1.5 border font-bold">B2</td><td class="p-1.5 border">&le;35% / <b>9%</b></td><td class="p-1.5 border">&gt;35-40% / <b>12%</b></td><td class="p-1.5 border">&gt;40-45% / <b>14%</b></td><td class="p-1.5 border">&gt;45-50% / <b>20%</b></td><td class="p-1.5 border">&gt;50% / <b>25%</b></td><td class="p-1.5 border font-bold text-emerald-700">250</td><td class="p-1.5 border">-</td></tr>
+                                    <tr><td class="p-1.5 border font-bold">B3</td><td class="p-1.5 border">&le;33% / <b>12%</b></td><td class="p-1.5 border">&gt;33-38% / <b>14%</b></td><td class="p-1.5 border">&gt;38-43% / <b>20%</b></td><td class="p-1.5 border">&gt;43-48% / <b>25%</b></td><td class="p-1.5 border">&gt;48% / <b>30%</b></td><td class="p-1.5 border font-bold text-emerald-700">250</td><td class="p-1.5 border">-</td></tr>
+                                    <tr class="bg-slate-50"><td class="p-1.5 border font-bold">B4</td><td class="p-1.5 border">&le;40% / <b>20%</b></td><td class="p-1.5 border">&gt;40-45% / <b>25%</b></td><td class="p-1.5 border">&gt;45-48% / <b>28%</b></td><td class="p-1.5 border">&gt;48-52% / <b>36%</b></td><td class="p-1.5 border">&gt;52% / <b>40%</b></td><td class="p-1.5 border">-</td><td class="p-1.5 border font-bold text-autoxBlue-900">1,000</td></tr>
+                                    <tr><td class="p-1.5 border font-bold">B5</td><td class="p-1.5 border">&le;28% / <b>23%</b></td><td class="p-1.5 border">&gt;28-33% / <b>27%</b></td><td class="p-1.5 border">&gt;33-35% / <b>30%</b></td><td class="p-1.5 border">&gt;35-40% / <b>33%</b></td><td class="p-1.5 border">&gt;40% / <b>36%</b></td><td class="p-1.5 border">-</td><td class="p-1.5 border font-bold text-autoxBlue-900">1,000</td></tr>
+                                    <tr class="bg-slate-50"><td class="p-1.5 border font-bold">B6+</td><td class="p-1.5 border">&le;16% / <b>26%</b></td><td class="p-1.5 border">&gt;16-20% / <b>31%</b></td><td class="p-1.5 border">&gt;20-25% / <b>34%</b></td><td class="p-1.5 border">&gt;25-30% / <b>39%</b></td><td class="p-1.5 border">&gt;30% / <b>43%</b></td><td class="p-1.5 border">-</td><td class="p-1.5 border font-bold text-autoxBlue-900">1,000</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="font-bold text-autoxBlue-900 pt-1">2. ตาราง Rollback (B4+ ยอดหนี้ &ge; 10,000 บาท):</p>
+                        <div class="overflow-x-auto rounded-xl border border-slate-300">
+                            <table class="w-full text-xs text-center border-collapse">
+                                <thead class="bg-autoxBlue-800 text-white">
+                                    <tr>
+                                        <th class="p-2 border">ประเภทบัญชี</th>
+                                        <th class="p-2 border">เก็บเงิน 2 งวด</th>
+                                        <th class="p-2 border">เก็บเงิน 3 งวด</th>
+                                        <th class="p-2 border bg-autoxYellow-400 text-autoxBlue-950">เก็บเงิน Current</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white font-body">
+                                    <tr><td class="p-1.5 border font-bold">B4+ (OS &lt; 30K)</td><td class="p-1.5 border">500 บาท</td><td class="p-1.5 border">700 บาท</td><td class="p-1.5 border font-bold text-emerald-700">1,000 บาท</td></tr>
+                                    <tr class="bg-slate-50"><td class="p-1.5 border font-bold">B4+ (OS &gt; 30K)</td><td class="p-1.5 border">700 บาท</td><td class="p-1.5 border">1,200 บาท</td><td class="p-1.5 border font-bold text-autoxRed-600">5,000 บาท</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="font-bold text-autoxBlue-900 pt-1">3. ตารางส่วนลดปิดบัญชี Pre-Write Off (ผ่อนสูงสุด 3 งวด / ลดสูงสุด 30% ไม่เกิน 150,000 บ.):</p>
+                        <div class="overflow-x-auto rounded-xl border border-slate-300">
+                            <table class="w-full text-[11px] sm:text-xs text-center border-collapse">
+                                <thead class="bg-autoxRed-600 text-white">
+                                    <tr>
+                                        <th class="p-2 border">กลุ่มบัญชี</th>
+                                        <th class="p-2 border">ลด &le;10%</th>
+                                        <th class="p-2 border">ลด &gt;10-15%</th>
+                                        <th class="p-2 border">ลด &ge;15-20%</th>
+                                        <th class="p-2 border">ลด &ge;20-30%</th>
+                                        <th class="p-2 border">ลด &ge;30-50%</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white font-body">
+                                    <tr><td class="p-1.5 border font-bold">Bucket B1-B3</td><td class="p-1.5 border">-</td><td class="p-1.5 border">-</td><td class="p-1.5 border font-bold text-autoxBlue-900">10%</td><td class="p-1.5 border">-</td><td class="p-1.5 border">-</td></tr>
+                                    <tr class="bg-slate-50"><td class="p-1.5 border font-bold">Bucket B4-B6+</td><td class="p-1.5 border font-bold text-emerald-700">35%</td><td class="p-1.5 border font-bold text-emerald-700">30%</td><td class="p-1.5 border font-bold text-autoxBlue-900">25%</td><td class="p-1.5 border font-bold text-autoxBlue-900">20%</td><td class="p-1.5 border font-bold">10%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-xs text-autoxBlue-800 font-semibold pt-1">💡 ดูตารางขนาดใหญ่พร้อมเกณฑ์ สคบ. 60%/70%/100% ได้ใน <b>แท็บ 3: คลังความรู้ AutoX</b> หรือสอบถาม <b>พี่พิงค์ (Admin), พี่นิสา หรือ พี่ตาล</b> ได้เลยครับ!</p>
+                    </div>
+                `;
+            }
+
+            // Check specific AutoX operational topics first
+            if (q.includes('daily report') || q.includes('รายงาน') || q.includes('action code') || q.includes('zip')) {
+                return `
+                    <div class="space-y-2">
+                        <span class="px-2.5 py-0.5 rounded bg-autoxBlue-900 text-autoxYellow-400 text-xs font-bold">AutoX Operation & Cutoff Time</span>
+                        <p class="font-bold text-autoxBlue-900">เวลาส่งรายงาน Daily Report และรหัส Action Code พอร์ต AutoX:</p>
+                        <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1 font-body">
+                            <li><b>ไม่เกิน 09:00 น.:</b> Daily Report / Daily Productivity</li>
+                            <li><b>ไม่เกิน 10:00 น.:</b> Tracking Status</li>
+                            <li><b>ไม่เกิน 11:00 น.:</b> File Upload และ Daily Forecast</li>
+                            <li><b>ไม่เกิน 16:00 น.:</b> แบบฟอร์มเสนอ ปิด-ปรับ (APCA/TDR) และ Hair Cut</li>
+                            <li><b>รหัส Zip:</b> <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-autoxRed-600">autox</code> และชื่อไฟล์ขึ้นต้นด้วย <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">A00...</code></li>
+                            <li><b>Action Code:</b> นัดชำระ <code>100/120/130</code> (ยกเลิก <code>101/121/131</code>) | ปิดปรับ/TDR <code>106/107</code> | คืนรถแล้ว <code>115</code> | ลงพื้นที่ <code>201-226</code></li>
+                        </ul>
+                        <p class="text-xs text-autoxBlue-800 font-semibold pt-1">💡 หากไม่แน่ใจเรื่องส่งไฟล์หรือรหัส ให้ถาม <b>พี่พิงค์ (Admin), พี่นิสา หรือ พี่ตาล</b> ได้เลยครับ!</p>
+                    </div>
+                `;
+            }
+
+            if (q.includes('apca') || q.includes('tdr') || q.includes('โครงการช่วยเหลือ') || q.includes('ปิดปรับ')) {
+                return `
+                    <div class="space-y-2">
+                        <span class="px-2.5 py-0.5 rounded bg-autoxYellow-400 text-autoxBlue-950 text-xs font-extrabold">โครงการช่วยเหลือลูกค้า AutoX</span>
+                        <p class="font-bold text-autoxBlue-900">สรุป 6 ทางเลือกช่วยเหลือลูกค้าเงินไชโย:</p>
+                        <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1 font-body">
+                            <li><b>1. ปิดปรับ (APCA):</b> สำหรับลูกค้า <b>ค้างไม่เกิน 90 วัน</b> ลดค่างวดชั่วคราว ขยายงวดได้ (จยย. 72 งวด / รถยนต์ 120 งวด / จำนองโฉนด 360 งวด)</li>
+                            <li><b>2. ปรับปรุงโครงสร้างหนี้ (TDR):</b> สำหรับลูกค้า <b>ค้างมากกว่า 90 วัน</b> ที่อยากเริ่มต้นผ่อนใหม่ สถานะจะกลับมาเป็นปกติ (ค้าง 0 งวด) และค่างวดลดลง<br>
+                            • <i>ข้อดี:</i> กลับมาเป็นลูกค้าปกติ เครดิตบูโรไม่ขึ้นค้างเกิน 90 วันต่อเนื่อง ดีต่อการทำธุรกรรม และผ่อนเบาลงช่วงรายได้ลด<br>
+                            • <i>ข้อเสีย:</i> ระยะเวลาผ่อนยาวนานขึ้น และอาจมีดอกเบี้ยรวมเพิ่มขึ้น (หากลูกค้าสนใจ พนักงานจะนัดหมายให้ไปเซ็นเอกสารที่สาขา)</li>
+                            <li><b>3. ส่วนลดปิดบัญชี (Hair Cut):</b> ต้องขออนุมัติ <b>OA Sup</b> ก่อนทุกครั้ง และชำระภายในเดือนที่อนุมัติ</li>
+                            <li><b>4. Step Up Payment (ขั้นบันได):</b> ค้างไม่เกิน 180 วัน งวด 1–6 จ่าย 25% (จยย. ขั้นต่ำ 300 บ. / รถยนต์ 500 บ.)</li>
+                            <li><b>5. คืนรถ & 6. ผ่อง (ย้ายไฟแนนซ์):</b> สำหรับลูกค้าที่ผ่อนต่อไม่ไหวจริงๆ</li>
+                        </ul>
+                        <p class="text-xs text-autoxBlue-800 font-semibold pt-1">💡 อยากดูเกณฑ์คำนวณเคสจริง ถาม <b>พี่พิงค์, พี่นิสา หรือ พี่ตาล</b> ได้เลยครับ!</p>
+                    </div>
+                `;
+            }
+
+            // Search in 50 Q&A database
+            let bestMatch = null;
+            let maxScore = 0;
+
+            fiftyQAData.forEach(item => {
+                let score = 0;
+                item.keys.forEach(k => {
+                    if (q.includes(k)) score += 3;
+                });
+                if (item.q.toLowerCase().includes(q) && q.length >= 4) score += 5;
+                if (score > maxScore) {
+                    maxScore = score;
+                    bestMatch = item;
+                }
+            });
+
+            if (bestMatch && maxScore >= 3) {
+                return `
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded bg-autoxBlue-900 text-autoxYellow-400 text-xs font-bold">คลัง Q&A ข้อที่ ${bestMatch.id}</span>
+                            <span class="text-xs font-bold text-autoxRed-600">${bestMatch.catName}</span>
+                        </div>
+                        <p class="font-bold text-autoxBlue-950 text-sm sm:text-base">${bestMatch.q}</p>
+                        <div class="p-3.5 rounded-xl bg-autoxBlue-50 border-l-4 border-autoxBlue-900 text-slate-800 font-body leading-relaxed">
+                            ${bestMatch.a}
+                        </div>
+                        <p class="text-xs text-autoxBlue-800 font-semibold pt-1">
+                            💡 หากต้องการรายละเอียดเชิงลึกของเคสหน้างาน แนะนำให้ถาม <b>พี่พิงค์ (Admin), พี่นิสา หรือ พี่ตาล</b> ได้เลยครับ (หรือถามพี่ๆ ในทีม <b>บุ๊ค, สกาย, ทิว, ยิม</b> ได้ทุกคนครับ!)
+                        </p>
+                    </div>
+                `;
+            }
+
+            // Helpful fallback
+            return `
+                <div class="space-y-2">
+                    <p class="font-bold text-autoxBlue-900">สำหรับคำถามเรื่อง "${question}" พี่แนะนำให้เช็ก 3 หลักปฏิบัติของ KBIZ ครับ:</p>
+                    <ol class="list-decimal pl-5 text-xs sm:text-sm space-y-1 font-body">
+                        <li><b>หลัก 4P & PDPA:</b> ทวงถูกตัว (ยืนยันตัวตนก่อน), ถูกที่ (ไม่ประจาน), ถูกเวลา (จ-ศ 08:00–20:00 / วันหยุด 08:00–18:00 ไม่เกิน 1 ครั้ง/วัน) และห้ามส่งข้อมูลเข้า LINE ส่วนตัว</li>
+                        <li><b>หลักบริการ SMILE:</b> Speed (ตามตรงนัด) • Mind (ใจเย็นรับฟัง) • Impression (สุภาพชัดเจน) • Lively (น้ำเสียงมั่นใจ) • Expertise (รู้ทางเลือก APCA/TDR/Hair Cut)</li>
+                        <li><b>ค้นหาในคลัง 50 Q&A:</b> น้องสามารถกดไปที่ <b>"แท็บ 3: คลังความรู้ AutoX"</b> เพื่อค้นหาคำถาม-คำตอบครบ 50 ข้อได้ทันทีครับ</li>
+                    </ol>
+                    <p class="text-xs text-autoxRed-600 font-bold pt-1">
+                        💡 เคสไหนไม่มั่นใจ หยุดพูดข้อมูลที่เสี่ยง แล้วถาม <b>พี่พิงค์ (Admin), พี่นิสา หรือ พี่ตาล</b> ก่อนโทรกลับหาลูกค้าทุกครั้งนะครับ!
+                    </p>
+                </div>
+            `;
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+            appendChatBubble('user', text);
+            chatInput.value = '';
+            setTimeout(() => {
+                appendChatBubble('ai', getKBBuddyResponse(text));
+            }, 250);
+        });
+
+        document.querySelectorAll('.quick-prompt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const text = btn.textContent.trim();
+                appendChatBubble('user', text);
+                setTimeout(() => {
+                    appendChatBubble('ai', getKBBuddyResponse(text));
+                }, 200);
+            });
+        });
+
+        document.getElementById('clear-chat-btn').addEventListener('click', () => {
+            chatMessages.innerHTML = '';
+            appendChatBubble('ai', '<p class="font-bold text-autoxBlue-900">ล้างประวัติแชทเรียบร้อยครับ พิมพ์คำถามใหม่ได้เลย!</p>');
+        });
+
+        // ---------------- 5. TAB 2: TRAINING SLIDES (10 SLIDES) ----------------
+        const slidesData = [
+            {
+                tag: "สไลด์ที่ 1 • กฎหมายพื้นฐาน",
+                title: "ทำไมพนักงานต้องทวงหนี้ให้ถูกกฎหมาย?",
+                content: `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                        <div class="p-4 rounded-2xl bg-autoxRed-50 border-2 border-autoxRed-500">
+                            <div class="text-2xl font-extrabold text-autoxRed-600">จำคุกสูงสุด 5 ปี</div>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1 font-body">หากทวงหนี้แบบข่มขู่ ใช้ความรุนแรง หรือทำให้ลูกหนี้เสียชื่อเสียง (พ.ร.บ.ทวงถามหนี้ พ.ศ. 2558)</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-autoxYellow-50 border-2 border-autoxYellow-400">
+                            <div class="text-2xl font-extrabold text-autoxBlue-900">ปรับสูงสุด 5 ล้านบาท</div>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1 font-body">หากข้อมูลส่วนบุคคลของลูกหนี้รั่วไหลหรือถูกนำไปใช้ผิดวัตถุประสงค์ (กฎหมาย PDPA)</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-autoxBlue-900 text-white">
+                            <div class="text-2xl font-extrabold text-autoxYellow-400">ร้องเรียนเพียง 1 ครั้ง</div>
+                            <p class="text-xs sm:text-sm text-autoxBlue-100 mt-1 font-body">ธนาคารและลีสซิ่งผู้ว่าจ้างประเมินคุณภาพผู้รับจ้าง (OA) และอาจตัดพอร์ตงานทั้งบริษัททันที</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                tag: "สไลด์ที่ 2 • หลัก 4P (P1 & P2)",
+                title: "P1 People (ถูกตัว) และ P2 Place (ถูกที่)",
+                content: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div class="p-4 rounded-2xl bg-white border-2 border-autoxBlue-900">
+                            <h4 class="font-extrabold text-autoxBlue-900 text-base">P1: People (ถูกตัว — มาตรา 8 & 11)</h4>
+                            <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-700 mt-2 space-y-1.5 font-body">
+                                <li><b>ทำได้:</b> ยืนยันตัวตนก่อนพูดเรื่องหนี้ คุยกับลูกหนี้หรือผู้ค้ำประกันเท่านั้น</li>
+                                <li><b>ติดต่อคนอื่นได้เฉพาะ:</b> เพื่อสอบถามสถานที่หรือช่องทางติดต่อลูกหนี้ โดยต้องแจ้งชื่อตัวเรา</li>
+                                <li class="text-autoxRed-600 font-bold">ห้าม: บอกญาติ เพื่อนบ้าน หรือหัวหน้างานว่าลูกหนี้ค้างชำระ</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border-2 border-autoxBlue-900">
+                            <h4 class="font-extrabold text-autoxBlue-900 text-base">P2: Place (ถูกที่ — มาตรา 9 & 11)</h4>
+                            <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-700 mt-2 space-y-1.5 font-body">
+                                <li><b>ทำได้:</b> ติดต่อตามเบอร์โทรหรือสถานที่ที่ลูกหนี้ให้ไว้ (ลงพื้นที่ต้องคุยเป็นส่วนตัว)</li>
+                                <li class="text-autoxRed-600 font-bold">ห้าม: ส่งไปรษณียบัตร หรือซองจดหมายที่มีข้อความสื่อว่าเป็นการทวงหนี้</li>
+                                <li class="text-autoxRed-600 font-bold">ห้าม: โพสต์ แท็ก หรือทวงในกลุ่ม LINE / Facebook เด็ดขาด</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                tag: "สไลด์ที่ 3 • หลัก 4P (P3 Period)",
+                title: "P3 Period (ถูกเวลา & ความถี่ — มาตรา 9)",
+                content: `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-center">
+                        <div class="p-5 rounded-2xl bg-autoxBlue-900 text-white">
+                            <div class="text-xs font-bold text-autoxYellow-400">วันจันทร์ – วันศุกร์</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold mt-1">08:00 - 20:00 น.</div>
+                            <p class="text-xs text-autoxBlue-100 mt-2">โทร ส่งข้อความ LINE/SMS หรือลงพื้นที่พบตัว</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-autoxYellow-400 text-autoxBlue-950">
+                            <div class="text-xs font-extrabold">วันหยุดราชการ / เสาร์-อาทิตย์</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold mt-1">08:00 - 18:00 น.</div>
+                            <p class="text-xs font-semibold mt-2">รวมวันหยุดนักขัตฤกษ์ทั้งหมด</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-autoxRed-600 text-white">
+                            <div class="text-xs font-bold text-autoxYellow-300">ความถี่ในการติดต่อ</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold mt-1">ไม่เกิน 1 ครั้ง/วัน</div>
+                            <p class="text-xs mt-2">นับเมื่อติดต่อลูกหนี้ได้จริง (นอกเวลา = ผิดทันทีแม้พูดสุภาพ)</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                tag: "สไลด์ที่ 4 • หลัก 4P (P4 Practice)",
+                title: "P4 Practice (ถูกวิธี — มาตรา 10 ถึง 13)",
+                content: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-400">
+                            <h4 class="font-extrabold text-emerald-900">✅ สิ่งที่ต้องทำทุกครั้ง</h4>
+                            <ul class="list-disc pl-5 text-xs sm:text-sm text-emerald-950 mt-2 space-y-1.5 font-body">
+                                <li>แนะนำตัว แจ้งชื่อ-นามสกุลจริง ชื่อ <b>บริษัท เกรียงธุรกิจ จำกัด</b> และชื่อเจ้าหนี้ (เช่น AutoX)</li>
+                                <li>ลงพื้นที่ต้องแสดงบัตรพนักงานและหนังสือมอบอำนาจ</li>
+                                <li>แจ้งยอดหนี้และทางเลือกช่วยเหลือตามข้อมูลจริงในระบบ</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-autoxRed-50 border border-autoxRed-400">
+                            <h4 class="font-extrabold text-autoxRed-800">❌ ข้อห้ามเด็ดขาดตามกฎหมาย</h4>
+                            <ul class="list-disc pl-5 text-xs sm:text-sm text-autoxRed-950 mt-2 space-y-1.5 font-body">
+                                <li>ห้ามข่มขู่ ใช้กำลัง ด่าทอ หรือพูดจาดูหมิ่นลูกหนี้</li>
+                                <li>ห้ามแอบอ้างเป็นทนายความ สำนักงานกฎหมาย ตำรวจ ศาล หรือเจ้าหน้าที่รัฐ</li>
+                                <li>ห้ามขู่ว่าจะ <b>"ติดคุก"</b> หรือยึดทรัพย์ทันทีโดยพลการ</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                tag: "สไลด์ที่ 5 • กฎหมายคุ้มครองข้อมูลส่วนบุคคล",
+                title: "PDPA: ข้อมูลลูกหนี้ไม่ใช่ของเรา เราแค่ได้รับฝากมาใช้",
+                content: `
+                    <div class="space-y-3 mt-3">
+                        <div class="p-3.5 rounded-xl bg-autoxBlue-900 text-white text-xs sm:text-sm">
+                            <b>สถานะทางกฎหมาย:</b> ธนาคาร/ลีสซิ่ง คือ <b>ผู้ควบคุมข้อมูล (Data Controller)</b> | บริษัท เกรียงธุรกิจ จำกัด คือ <b>ผู้ประมวลผลข้อมูล (Data Processor)</b> ใช้ข้อมูลได้เฉพาะตามคำสั่งของผู้ว่าจ้างเท่านั้น (มาตรา 40)
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-body">
+                            <div class="p-3.5 rounded-xl bg-white border border-slate-300">
+                                <b class="text-autoxBlue-900">กฎทอง 4 ข้อของพนักงาน KBIZ:</b>
+                                <ul class="list-disc pl-5 mt-1 space-y-1">
+                                    <li>ห้ามแคปหน้าจอข้อมูลลูกหนี้ส่งเข้า LINE ส่วนตัว</li>
+                                    <li>ห้ามคัดลอกไฟล์ลงแฟลชไดรฟ์หรือมือถือส่วนตัว</li>
+                                    <li>ล็อกหน้าจอคอมพิวเตอร์ทุกครั้งที่ลุกจากโต๊ะ</li>
+                                    <li>แจ้งหัวหน้าทันทีหากเผลอส่งข้อมูลผิดคน</li>
+                                </ul>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-autoxRed-50 border border-autoxRed-300">
+                                <b class="text-autoxRed-700">บทลงโทษ PDPA:</b>
+                                <ul class="list-disc pl-5 mt-1 space-y-1">
+                                    <li><b>โทษอาญา (มาตรา 80):</b> พนักงานล่วงรู้ข้อมูลจากหน้าที่แล้วนำไปเปิดเผย จำคุกไม่เกิน 6 เดือน หรือปรับไม่เกิน 500,000 บาท</li>
+                                    <li><b>โทษปกครอง (มาตรา 86):</b> ปรับบริษัทสูงสุด 3–5 ล้านบาท</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                tag: "สไลด์ที่ 6 • หลักบริการมืออาชีพ",
+                title: "SMILE: 4P ทำให้เราไม่ผิดกฎหมาย — SMILE ทำให้ลูกหนี้ยอมจ่าย",
+                content: `
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mt-4">
+                        <div class="p-3.5 rounded-xl bg-autoxBlue-900 text-white">
+                            <div class="text-2xl font-extrabold text-autoxYellow-400">S - Speed</div>
+                            <p class="text-xs mt-1 font-body">ตอบไว ติดตามตรงนัด ส่งช่องทางชำระทันทีหลังตกลง (แต่ไม่เกิน 1 ครั้ง/วัน)</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-autoxBlue-800 text-white">
+                            <div class="text-2xl font-extrabold text-autoxYellow-400">M - Mind</div>
+                            <p class="text-xs mt-1 font-body">ใจเย็น ฟังปัญหาลูกหนี้ให้จบก่อนเสนอทางออก ห้ามใช้อารมณ์โต้ตอบ</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-autoxBlue-900 text-white">
+                            <div class="text-2xl font-extrabold text-autoxYellow-400">I - Impression</div>
+                            <p class="text-xs mt-1 font-body">ประโยคแรกสุภาพ แนะนำตัวชัดเจน น่าเชื่อถือ ไม่แอบอ้าง</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-autoxBlue-800 text-white">
+                            <div class="text-2xl font-extrabold text-autoxYellow-400">L - Lively</div>
+                            <p class="text-xs mt-1 font-body">น้ำเสียงมีพลัง ยิ้มให้ได้ยินผ่านเสียง มั่นใจแต่ไม่กดดันเกินจริง</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-autoxBlue-900 text-white">
+                            <div class="text-2xl font-extrabold text-autoxYellow-400">E - Expertise</div>
+                            <p class="text-xs mt-1 font-body">แม่นกฎหมาย รู้ยอดจริง รู้เงื่อนไข APCA / TDR / Hair Cut</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                tag: "สไลด์ที่ 7 • เคสฝึกปฏิบัติจริง",
+                title: "กรณีภรรยาลูกหนี้รับสายแทน พูดอย่างไรให้รอด 4P & PDPA?",
+                content: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 font-body">
+                        <div class="p-4 rounded-2xl bg-autoxRed-50 border-2 border-autoxRed-500">
+                            <span class="px-2.5 py-0.5 rounded bg-autoxRed-600 text-white text-xs font-bold">❌ แบบผิด (เสี่ยงโดนร้องเรียนทันที)</span>
+                            <p class="text-sm text-autoxRed-950 mt-3 italic">
+                                "คุณสมชายค้างค่างวดรถ 3 งวด 18,000 บาทนะครับ ฝากบอกด้วยว่าถ้าไม่จ่ายพรุ่งนี้จะส่งเรื่องฟ้องและยึดรถ"
+                            </p>
+                            <p class="text-xs text-autoxRed-700 font-bold mt-2">ผิด People (เปิดเผยหนี้กับคนอื่น) + ผิด Practice (ข่มขู่) + ผิด PDPA</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500">
+                            <span class="px-2.5 py-0.5 rounded bg-emerald-600 text-white text-xs font-bold">✅ แบบถูกต้อง + SMILE</span>
+                            <p class="text-sm text-emerald-950 mt-3 italic">
+                                "สวัสดีครับ ผม [ชื่อพนักงาน] จากบริษัท เกรียงธุรกิจ จำกัด ขอเรียนสายคุณสมชายครับ ไม่ทราบว่าคุณสมชายสะดวกคุยช่วงไหนครับ รบกวนฝากให้ติดต่อกลับเบอร์นี้ได้ไหมครับ ขอบคุณมากครับ"
+                            </p>
+                            <p class="text-xs text-emerald-700 font-bold mt-2">ถูก People • ถูก Practice • สุภาพและไม่เปิดเผยข้อมูลหนี้</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                tag: "สไลด์ที่ 8 • ประกาศ สคบ. เช่าซื้อ",
+                title: "เกณฑ์บอกเลิกสัญญา & ส่วนลดปิดบัญชีเช่าซื้อ (สคบ.)",
+                content: `
+                    <div class="space-y-3 mt-3 text-xs sm:text-sm font-body">
+                        <div class="p-3.5 rounded-xl bg-autoxYellow-50 border border-autoxYellow-400 text-autoxBlue-950">
+                            <b>การบอกเลิกสัญญาเช่าซื้อ:</b> ต้องผิดนัดชำระ <b>3 งวดติดกัน</b> + มีหนังสือบอกกล่าวให้ชำระภายในอย่างน้อย <b>30 วัน</b> และก่อนประมูลขายรถยึดต้องแจ้งล่วงหน้าไม่น้อยกว่า 30 วัน (ให้สิทธิซื้อคืนใน 20 วัน)
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="p-3.5 rounded-xl bg-white border-2 border-autoxBlue-800 text-center">
+                                <div class="text-xs font-bold text-slate-500">ผ่อนมาไม่เกิน 1/3 ของสัญญา</div>
+                                <div class="text-xl font-extrabold text-autoxBlue-900 mt-1">ลดดอกเบี้ย ≥ 60%</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white border-2 border-autoxBlue-800 text-center">
+                                <div class="text-xs font-bold text-slate-500">ผ่อนมา 1/3 ถึง 2/3 ของสัญญา</div>
+                                <div class="text-xl font-extrabold text-autoxBlue-900 mt-1">ลดดอกเบี้ย ≥ 70%</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-autoxBlue-900 text-white text-center">
+                                <div class="text-xs font-bold text-autoxYellow-300">ผ่อนมาเกินกว่า 2/3 ของสัญญา</div>
+                                <div class="text-xl font-extrabold text-autoxYellow-400 mt-1">ลดดอกเบี้ย 100%</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                tag: "สไลด์ที่ 9 • ประกาศ ธปท. & มาตรการช่วยเหลือ",
+                title: "Responsible Lending (สกช.7/2566) & คุณสู้ เราช่วย",
+                content: `
+                    <div class="space-y-3 mt-3 text-xs sm:text-sm font-body">
+                        <p class="text-slate-700">ตามประกาศ ธปท. เจ้าหนี้และ OA ต้องเสนอแนวทางปรับปรุงโครงสร้างหนี้ที่สอดคล้องกับความสามารถในการชำระของลูกหนี้ก่อนการบอกเลิกสัญญาหรือฟ้องคดี:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="p-3.5 rounded-xl bg-autoxBlue-50 border border-autoxBlue-300">
+                                <b class="text-autoxBlue-900">1. จ่ายตรง คงทรัพย์</b>
+                                <p class="text-xs mt-1">สำหรับบ้าน/รถ/SMEs ที่ค้างตั้งแต่ 31 วันขึ้นไป ณ 31 ต.ค. 67 ช่วยลดค่างวดและพักดอกเบี้ย</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-autoxYellow-50 border border-autoxYellow-400">
+                                <b class="text-autoxBlue-950">2. จ่าย ปิด จบ</b>
+                                <p class="text-xs mt-1">สำหรับหนี้บุคคลธรรมดาค้างเกิน 90 วัน ยอดหนี้ไม่เกิน 5,000 บาท (หรือตามเกณฑ์ที่กำหนด)</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300">
+                                <b class="text-emerald-900">3. คลินิกแก้หนี้ / ทางด่วนแก้หนี้</b>
+                                <p class="text-xs mt-1">บัตรเครดิต/สินเชื่อส่วนบุคคลค้างเกิน 120 วัน ติดต่อคลินิกแก้หนี้ by SAM โทร. 1443 หรือ ธปท. 1213</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                tag: "สไลด์ที่ 10 • เช็กลิสต์ก่อนกดโทรออก",
+                title: "เช็กลิสต์ 10 วินาที: 4 ถูก + 1 ยิ้ม ก่อนกดโทรทุกสาย",
+                content: `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-xs sm:text-sm font-body">
+                        <div class="p-3.5 rounded-xl bg-white border border-autoxBlue-200 flex items-center gap-2.5">
+                            <span class="px-2 py-1 rounded bg-autoxBlue-900 text-autoxYellow-400 font-bold">1</span>
+                            <span><b>People:</b> คนนี้คือลูกหนี้ หรือผู้ค้ำประกันใช่ไหม?</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white border border-autoxBlue-200 flex items-center gap-2.5">
+                            <span class="px-2 py-1 rounded bg-autoxBlue-900 text-autoxYellow-400 font-bold">2</span>
+                            <span><b>Place:</b> ใช้เบอร์ที่ให้ไว้ และคุยในที่ส่วนตัวใช่ไหม?</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white border border-autoxBlue-200 flex items-center gap-2.5">
+                            <span class="px-2 py-1 rounded bg-autoxBlue-900 text-autoxYellow-400 font-bold">3</span>
+                            <span><b>Period:</b> อยู่ในเวลา (08:00-20:00 / วันหยุด 18:00) และวันนี้ยังไม่ครบ 1 ครั้ง?</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white border border-autoxBlue-200 flex items-center gap-2.5">
+                            <span class="px-2 py-1 rounded bg-autoxBlue-900 text-autoxYellow-400 font-bold">4</span>
+                            <span><b>PDPA & บันทึก:</b> หน้าจอปลอดภัย ไม่ใช้ LINE ส่วนตัว และพร้อมลง Action Code ทันที</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 rounded-xl bg-autoxRed-600 text-white text-center font-bold text-xs sm:text-sm">
+                        ⚠️ ข้อใดไม่ผ่าน ให้หยุดโทรทันที แล้วถาม พี่พิงค์ / พี่นิสา / พี่ตาล ก่อนดำเนินการ!
+                    </div>
+                `
+            }
+        ];
+
+        let currentSlide = 0;
+        const slideViewport = document.getElementById('slide-viewport');
+        const slideCounter = document.getElementById('slide-counter');
+        const slideDots = document.getElementById('slide-dots');
+        const prevSlideBtn = document.getElementById('prev-slide-btn');
+        const nextSlideBtn = document.getElementById('next-slide-btn');
+
+        function renderSlide() {
+            const s = slidesData[currentSlide];
+            slideCounter.textContent = `หน้า ${currentSlide + 1} / ${slidesData.length}`;
+            slideViewport.classList.remove('slide-enter');
+            void slideViewport.offsetWidth; // trigger reflow
+            slideViewport.classList.add('slide-enter');
+
+            slideViewport.innerHTML = `
+                <span class="inline-block px-3 py-1 rounded-full bg-autoxYellow-400 text-autoxBlue-950 text-xs font-extrabold">${s.tag}</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-autoxBlue-900 mt-2">${s.title}</h3>
+                ${s.content}
+            `;
+
+            prevSlideBtn.disabled = currentSlide === 0;
+            nextSlideBtn.textContent = currentSlide === slidesData.length - 1 ? 'เรียนจบครบ 10 หน้า ✓' : 'สไลด์ถัดไป →';
+
+            slideDots.innerHTML = slidesData.map((_, idx) => `
+                <button onclick="goToSlide(${idx})" class="w-7 h-7 rounded-lg text-xs font-bold transition-all ${idx === currentSlide ? 'bg-autoxBlue-900 text-autoxYellow-400 shadow' : 'bg-slate-200 text-slate-700 hover:bg-autoxBlue-100'}">
+                    ${idx + 1}
+                </button>
+            `).join('');
+        }
+
+        window.goToSlide = (idx) => {
+            currentSlide = idx;
+            renderSlide();
+        };
+
+        prevSlideBtn.addEventListener('click', () => {
+            if (currentSlide > 0) { currentSlide--; renderSlide(); }
+        });
+
+        nextSlideBtn.addEventListener('click', () => {
+            if (currentSlide < slidesData.length - 1) { currentSlide++; renderSlide(); }
+        });
+
+        renderSlide();
+
+        // ---------------- 6. TAB 3: CLICKABLE KNOWLEDGE DIRECTORY + 50 Q&A ----------------
+        const baseKnowledgeItems = [
+            {
+                cat: 'law',
+                badge: '⚖️ กฎหมายหลัก 4P & PDPA',
+                badgeColor: 'bg-autoxRed-100 text-autoxRed-700',
+                title: 'หลัก 4P และ PDPA สำหรับพนักงาน Phone Collector',
+                shortDesc: 'สรุปเวลาโทร จ-ศ 08:00-20:00 / วันหยุด 08:00-18:00 ความถี่ 1 ครั้ง/วัน และข้อห้ามเปิดเผยข้อมูลบุคคลที่สาม',
+                fullHtml: `
+                    <p><b>1. People (ถูกตัว):</b> คุยเรื่องหนี้กับลูกหนี้หรือผู้ค้ำประกันเท่านั้น ห้ามบอกญาติ เพื่อนบ้าน หรือหัวหน้างาน</p>
+                    <p><b>2. Place (ถูกที่):</b> ติดต่อตามเบอร์/ที่อยู่ที่ให้ไว้ ห้ามส่งไปรษณียบัตรหรือซองจดหมายที่มีข้อความทวงหนี้ ห้ามทวงในกลุ่ม LINE</p>
+                    <p><b>3. Period (ถูกเวลา):</b> จันทร์-ศุกร์ 08:00-20:00 น. / วันหยุดราชการ 08:00-18:00 น. ไม่เกินวันละ 1 ครั้ง (นับเมื่อติดต่อได้จริง)</p>
+                    <p><b>4. Practice (ถูกวิธี):</b> แจ้งชื่อพนักงาน ชื่อบริษัท เกรียงธุรกิจ จำกัด และชื่อผู้ว่าจ้าง ห้ามขู่ติดคุก ห้ามแอบอ้างเป็นทนายหรือเจ้าหน้าที่ศาล</p>
+                    <p><b>5. PDPA:</b> ห้ามแคปหน้าจอส่งเข้า LINE ส่วนตัว โทษอาญามาตรา 80 จำคุกไม่เกิน 6 เดือน หรือปรับไม่เกิน 500,000 บาท</p>
+                `
+            },
+            {
+                cat: 'law',
+                badge: '⚖️ ประกาศ สคบ. เช่าซื้อ',
+                badgeColor: 'bg-autoxRed-100 text-autoxRed-700',
+                title: 'ตารางส่วนลดปิดบัญชีเช่าซื้อ 60% / 70% / 100% และเกณฑ์บอกเลิกสัญญา (สคบ.)',
+                shortDesc: 'ตารางเปรียบเทียบสัดส่วนงวดที่ผ่อนมาแล้วกับส่วนลดดอกเบี้ยที่ยังไม่ถึงกำหนดชำระ และเกณฑ์ค้าง 3 งวดติดกัน',
+                fullHtml: `
+                    <p><b>1. เกณฑ์บอกเลิกสัญญาเช่าซื้อ:</b> ต้องผิดนัดชำระค่าเช่าซื้อรายงวด <b>3 งวดติดๆ กัน</b> และผู้ให้เช่าซื้อมีหนังสือบอกกล่าวให้ชำระหนี้ภายในเวลาอย่างน้อย <b>30 วัน</b> นับแต่วันที่ได้รับหนังสือ</p>
+                    <p class="mt-2"><b>2. ตารางเกณฑ์ส่วนลดปิดบัญชีเช่าซื้อ (กรณีชำระก้อนเดียวปิดบัญชี):</b></p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-300 my-2">
+                        <table class="w-full text-xs text-center border-collapse">
+                            <thead class="bg-autoxBlue-900 text-white">
+                                <tr>
+                                    <th class="p-2.5 border">สัดส่วนค่างวดที่ลูกค้าผ่อนชำระมาแล้ว</th>
+                                    <th class="p-2.5 border">ตัวอย่าง (สัญญา 60 งวด)</th>
+                                    <th class="p-2.5 border bg-autoxYellow-400 text-autoxBlue-950">ส่วนลดดอกเบี้ยที่ยังไม่ถึงกำหนด (ขั้นต่ำ)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr>
+                                    <td class="p-2 border font-bold text-left">ไม่เกิน 1 ใน 3 ของค่างวดตามสัญญา</td>
+                                    <td class="p-2 border">จ่ายมาแล้ว งวดที่ 1 – 20</td>
+                                    <td class="p-2 border font-extrabold text-autoxBlue-900">ลดไม่น้อยกว่า 60%</td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="p-2 border font-bold text-left">มากกว่า 1 ใน 3 แต่ไม่เกิน 2 ใน 3</td>
+                                    <td class="p-2 border">จ่ายมาแล้ว งวดที่ 21 – 40</td>
+                                    <td class="p-2 border font-extrabold text-autoxBlue-900">ลดไม่น้อยกว่า 70%</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2 border font-bold text-left">เกินกว่า 2 ใน 3 ของค่างวดตามสัญญา</td>
+                                    <td class="p-2 border">จ่ายมาแล้ว งวดที่ 41 – 60</td>
+                                    <td class="p-2 border font-extrabold text-emerald-700">ลดทั้งหมด 100%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p><b>3. เบี้ยปรับผิดนัดชำระ:</b> ห้ามคิดเกิน <b>อัตราร้อยละ 5 ต่อปี</b> โดยคำนวณจากยอดเงินค่างวดที่ผิดนัดชำระเท่านั้น</p>
+                `
+            },
+            {
+                cat: 'program',
+                badge: '🤝 โครงการช่วยเหลือ AutoX',
+                badgeColor: 'bg-autoxBlue-100 text-autoxBlue-900',
+                title: '1. โครงการปิดปรับ (APCA) — ค้างไม่เกิน 90 วัน',
+                shortDesc: 'มาตรการช่วยเหลือชั่วคราว ลดค่างวดและขยายงวดผ่อนได้สูงสุดตามประเภทสินเชื่อ (เข้าได้ไม่เกิน 3 ครั้ง/ปี)',
+                fullHtml: `
+                    <p><b>คุณสมบัติ:</b> ค้างชำระ <b>ไม่เกิน 90 วัน</b> ณ วันที่ขอเข้าร่วมโครงการ</p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-300 my-2">
+                        <table class="w-full text-xs text-center border-collapse">
+                            <thead class="bg-autoxBlue-900 text-white">
+                                <tr>
+                                    <th class="p-2 border">ประเภทสินเชื่อ</th>
+                                    <th class="p-2 border">ขยายระยะเวลาผ่อนสูงสุด</th>
+                                    <th class="p-2 border">ประเภทสินเชื่อ</th>
+                                    <th class="p-2 border">ขยายระยะเวลาผ่อนสูงสุด</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr><td class="p-2 border font-bold">รถจักรยานยนต์</td><td class="p-2 border">72 งวด</td><td class="p-2 border font-bold">รถเพื่อการเกษตร</td><td class="p-2 border">120 งวด</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 border font-bold">รถยนต์</td><td class="p-2 border">120 งวด</td><td class="p-2 border font-bold">จำนำโฉนดที่ดิน</td><td class="p-2 border">120 งวด</td></tr>
+                                <tr><td class="p-2 border font-bold">รถบรรทุก</td><td class="p-2 border">120 งวด</td><td class="p-2 border font-bold">จำนองโฉนดที่ดิน</td><td class="p-2 border">360 งวด</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p><b>เงื่อนไขสำคัญ:</b> เข้าร่วมโครงการแผน A ได้ไม่เกิน 3 ครั้งภายใน 1 ปี และสูงสุดไม่เกิน 5 ครั้งของสัญญาตั้งต้น</p>
+                `
+            },
+            {
+                cat: 'program',
+                badge: '🤝 โครงการช่วยเหลือ AutoX',
+                badgeColor: 'bg-autoxBlue-100 text-autoxBlue-900',
+                title: '2. โครงการปรับปรุงโครงสร้างหนี้ (TDR) — ค้างมากกว่า 90 วัน (ข้อดี-ข้อเสีย & นัดสาขา)',
+                shortDesc: 'สำหรับลูกค้าค้าง >90 วัน กลับมาเป็นลูกค้าปกติ (ค้าง 0 งวด) เริ่มต้นผ่อนใหม่ ค่างวดลดลง นัดเซ็นเอกสารที่สาขา',
+                fullHtml: `
+                    <p><b>คุณสมบัติและเป้าหมาย:</b> สำหรับลูกค้าที่ <b>ค้างชำระมากกว่า 90 วัน</b> และต้องการเริ่มต้นผ่อนใหม่ เพื่อให้กลับมาเป็นสถานะปกติ (<b>ค้างค่างวด 0 งวด</b>) อาจมีดอกเบี้ยค่างวดใหม่ตามเงื่อนไขสัญญา</p>
+                    <p><b>ขั้นตอนดำเนินการ:</b> หากลูกค้าสนใจ พนักงานจะทำการ <b>นัดหมายให้ลูกค้าไปเซ็นเอกสารสัญญาที่สาขา</b></p>
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 my-2">
+                        <b>✅ ข้อดีของโครงการ TDR:</b>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>ลูกค้าจะได้กลับมาเป็นลูกค้าปกติ (ค้าง 0 งวด)</li>
+                            <li>บนเครดิตบูโรจะไม่ขึ้นค้างค่างวดเกิน 90 วันต่อเนื่อง ดีต่อการทำธุรกรรมการเงินในอนาคต</li>
+                            <li>ลูกค้าจะได้ผ่อนค่างวดน้อยลงจากค่างวดเดิม ช่วยลดภาระในช่วงที่รายได้ลดลง</li>
+                        </ul>
+                    </div>
+                    <div class="p-3 rounded-xl bg-autoxRed-50 border border-autoxRed-300 text-autoxRed-950 my-2">
+                        <b>⚠️ ข้อเสียที่ต้องแจ้งลูกค้าตามจริง:</b>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>อาจมีระยะเวลาการผ่อนชำระที่ยาวนานขึ้น</li>
+                            <li>อาจมีดอกเบี้ยรวมที่เพิ่มขึ้นตามระยะเวลาที่ขยาย</li>
+                        </ul>
+                    </div>
+                    <p><b>เกณฑ์เพิ่มเติม:</b> เข้าร่วม TDR ได้ไม่เกิน 3 ครั้งภายใน 1 ปี และเมื่อเข้า TDR แล้วจะไม่สามารถกลับไปเข้าร่วมโครงการช่วยเหลือแผน A ได้อีก</p>
+                `
+            },
+            {
+                cat: 'program',
+                badge: '🤝 โครงการช่วยเหลือ AutoX',
+                badgeColor: 'bg-autoxBlue-100 text-autoxBlue-900',
+                title: '3. ส่วนลดพิเศษปิดบัญชี (Hair Cut) & ตาราง Pre-Write Off',
+                shortDesc: 'ต้องขออนุมัติ OA Supervisor ทุกครั้ง ชำระภายในเดือนที่อนุมัติ และตารางอัตราส่วนลด Pre-Write Off',
+                fullHtml: `
+                    <p><b>ขั้นตอนปฏิบัติ Hair Cut:</b></p>
+                    <ol class="list-decimal pl-5 space-y-1">
+                        <li>เสนอส่วนลดปิดบัญชีให้ลูกค้า และส่งแบบฟอร์มขออนุมัติจาก <b>OA Supervisor</b> ทุกครั้ง (ส่งก่อน 16:00 น.)</li>
+                        <li>ได้รับอนุมัติแล้วจึงให้ลูกค้าโอนชำระได้ โดย <b>ต้องชำระภายในเดือนที่อนุมัติเท่านั้น</b></li>
+                        <li>OA Sup จะส่งเอกสารเงื่อนไขให้ลูกค้าเซ็นแล้วส่งกลับมา และแจ้งลูกค้าว่ารับเล่มทะเบียนได้ประมาณ <b>7–15 วัน</b></li>
+                    </ol>
+                    <p class="mt-3"><b>ตารางส่วนลดปิดบัญชี Pre-Write Off (ผ่อนสูงสุด 3 งวด / ส่วนลดสูงสุด 30% ไม่เกิน 150,000 บาท):</b></p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-300 my-2">
+                        <table class="w-full text-xs text-center border-collapse">
+                            <thead class="bg-autoxRed-600 text-white">
+                                <tr>
+                                    <th class="p-2 border">กลุ่มบัญชี</th>
+                                    <th class="p-2 border">ปิดได้ลด &le;10%</th>
+                                    <th class="p-2 border">ลด &gt;10% - 15%</th>
+                                    <th class="p-2 border">ลด &ge;15% - 20%</th>
+                                    <th class="p-2 border">ลด &ge;20% - 30%</th>
+                                    <th class="p-2 border">ลด &ge;30% - 50%</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr><td class="p-2 border font-bold">Bucket B1–B3</td><td class="p-2 border">-</td><td class="p-2 border">-</td><td class="p-2 border font-extrabold text-autoxBlue-900">10%</td><td class="p-2 border">-</td><td class="p-2 border">-</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 border font-bold">Bucket B4–B6+</td><td class="p-2 border font-extrabold text-emerald-700">35%</td><td class="p-2 border font-extrabold text-emerald-700">30%</td><td class="p-2 border font-extrabold text-autoxBlue-900">25%</td><td class="p-2 border font-extrabold text-autoxBlue-900">20%</td><td class="p-2 border font-extrabold">10%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            },
+            {
+                cat: 'program',
+                badge: '🤝 โครงการช่วยเหลือ AutoX',
+                badgeColor: 'bg-autoxBlue-100 text-autoxBlue-900',
+                title: '4. โครงการผ่อนชำระแบบขั้นบันได (Step Up Payment)',
+                shortDesc: 'ค้างไม่เกิน 180 วัน ช่วงงวดที่ 1-6 จ่ายเพียง 25% ของค่างวดใหม่ (จยย. ขั้นต่ำ 300 บ. / รถยนต์ 500 บ.)',
+                fullHtml: `
+                    <p><b>เกณฑ์หลัก:</b> ค้างชำระไม่เกิน 180 วัน และอายุผู้กู้รวมระยะเวลาผ่อนไม่เกิน 70 ปี (ห้ามเข้า Skip Payment ตลอดโครงการ)</p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-300 my-2">
+                        <table class="w-full text-xs text-center border-collapse">
+                            <thead class="bg-autoxBlue-900 text-white">
+                                <tr>
+                                    <th class="p-2 border">ช่วงงวดผ่อนชำระ</th>
+                                    <th class="p-2 border">สัดส่วนค่างวดที่ชำระ (เทียบค่างวดใหม่)</th>
+                                    <th class="p-2 border">เงื่อนไขขั้นต่ำ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr><td class="p-2 border font-bold">งวดที่ 1 – 6</td><td class="p-2 border font-extrabold text-autoxRed-600">25% ของค่างวดใหม่</td><td class="p-2 border">จยย. ขั้นต่ำ 300 บ. / รถยนต์-โฉนด ขั้นต่ำ 500 บ.</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 border font-bold">งวดที่ 7 – 18</td><td class="p-2 border font-bold">50% ของค่างวดใหม่</td><td class="p-2 border">ตามตารางคำนวณ</td></tr>
+                                <tr><td class="p-2 border font-bold">งวดที่ 19 – 30</td><td class="p-2 border font-bold">70% ของค่างวดใหม่</td><td class="p-2 border">ตามตารางคำนวณ</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 border font-bold">งวดที่ 31 – 42</td><td class="p-2 border font-bold">90% ของค่างวดใหม่</td><td class="p-2 border">ตามตารางคำนวณ</td></tr>
+                                <tr><td class="p-2 border font-bold">งวดที่ 43 เป็นต้นไป</td><td class="p-2 border font-extrabold text-autoxBlue-900">100% เต็มจำนวน</td><td class="p-2 border">ตามตารางคำนวณ</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            },
+            {
+                cat: 'program',
+                badge: '🤝 โครงการช่วยเหลือ AutoX',
+                badgeColor: 'bg-autoxBlue-100 text-autoxBlue-900',
+                title: '2. โครงการปรับปรุงโครงสร้างหนี้ (TDR) — ค้างมากกว่า 90 วัน (ข้อดี-ข้อเสีย & นัดสาขา)',
+                shortDesc: 'สำหรับลูกค้าค้าง >90 วัน กลับมาเป็นลูกค้าปกติ (ค้าง 0 งวด) เริ่มต้นผ่อนใหม่ ค่างวดลดลง นัดเซ็นเอกสารที่สาขา',
+                fullHtml: `
+                    <p><b>คุณสมบัติและเป้าหมาย:</b> สำหรับลูกค้าที่ <b>ค้างชำระมากกว่า 90 วัน</b> และต้องการเริ่มต้นผ่อนใหม่ เพื่อให้กลับมาเป็นสถานะปกติ (<b>ค้างค่างวด 0 งวด</b>) อาจมีดอกเบี้ยค่างวดใหม่ตามเงื่อนไขสัญญา</p>
+                    <p><b>ขั้นตอนดำเนินการ:</b> หากลูกค้าสนใจ พนักงานจะทำการ <b>นัดหมายให้ลูกค้าไปเซ็นเอกสารสัญญาที่สาขา</b></p>
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 my-2">
+                        <b>✅ ข้อดีของโครงการ TDR:</b>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>ลูกค้าจะได้กลับมาเป็นลูกค้าปกติ (ค้าง 0 งวด)</li>
+                            <li>บนเครดิตบูโรจะไม่ขึ้นค้างค่างวดเกิน 90 วันต่อเนื่อง ดีต่อการทำธุรกรรมการเงินในอนาคต</li>
+                            <li>ลูกค้าจะได้ผ่อนค่างวดน้อยลงจากค่างวดเดิม ช่วยลดภาระในช่วงที่รายได้ลดลง</li>
+                        </ul>
+                    </div>
+                    <div class="p-3 rounded-xl bg-autoxRed-50 border border-autoxRed-300 text-autoxRed-950 my-2">
+                        <b>⚠️ ข้อเสียที่ต้องแจ้งลูกค้าตามจริง:</b>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>อาจมีระยะเวลาการผ่อนชำระที่ยาวนานขึ้น</li>
+                            <li>อาจมีดอกเบี้ยรวมที่เพิ่มขึ้นตามระยะเวลาที่ขยาย</li>
+                        </ul>
+                    </div>
+                    <p><b>เกณฑ์เพิ่มเติม:</b> เข้าร่วม TDR ได้ไม่เกิน 3 ครั้งภายใน 1 ปี และเมื่อเข้า TDR แล้วจะไม่สามารถกลับไปเข้าร่วมโครงการช่วยเหลือแผน A ได้อีก</p>
+                `
+            },
+            {
+                cat: 'program',
+                badge: '🤝 โครงการช่วยเหลือ AutoX',
+                badgeColor: 'bg-autoxBlue-100 text-autoxBlue-900',
+                title: '2. โครงการปรับปรุงโครงสร้างหนี้ (TDR) — ค้างเกิน 90 วัน',
+                shortDesc: 'สำหรับลูกค้าที่ค้างชำระเกิน 90 วัน ขยายงวดผ่อนตามความสามารถในการชำระ (เข้าได้ไม่เกิน 3 ครั้ง/ปี)',
+                fullHtml: `
+                    <p><b>คุณสมบัติ:</b> ค้างชำระ <b>เกิน 90 วัน</b> ณ วันที่ขอเข้าร่วมโครงการ</p>
+                    <p><b>เงื่อนไขสำคัญ:</b> เข้าร่วมได้ไม่เกิน 3 ครั้งภายใน 1 ปี และ <b>เมื่อเข้าโครงการ TDR แล้วจะไม่สามารถกลับไปเข้าร่วมโครงการช่วยเหลือแผน A ได้อีก</b></p>
+                    <p><b>เอกสาร 5 หมวด:</b> สำเนาบัตรประชาชน, รูปถ่ายเล่ม/โฉนด, ใบประเมินรายได้, ภาพถ่ายกิจการ+Time Stamp และเอกสารตาม Checklist</p>
+                `
+            },
+            {
+                cat: 'program',
+                badge: '🤝 โครงการช่วยเหลือ AutoX',
+                badgeColor: 'bg-autoxBlue-100 text-autoxBlue-900',
+                title: '3. ส่วนลดพิเศษปิดบัญชี (Hair Cut)',
+                shortDesc: 'ต้องขออนุมัติจาก OA Supervisor ทุกครั้งก่อนแจ้งยอดโอน และลูกค้าต้องชำระภายในเดือนที่อนุมัติ',
+                fullHtml: `
+                    <p><b>ขั้นตอนปฏิบัติ:</b></p>
+                    <ol class="list-decimal pl-5 space-y-1">
+                        <li>เสนอส่วนลดปิดบัญชีให้ลูกค้า และส่งแบบฟอร์มขออนุมัติจาก <b>OA Supervisor</b> ทุกครั้ง (ส่งก่อน 16:00 น.)</li>
+                        <li>ได้รับอนุมัติแล้วจึงให้ลูกค้าโอนชำระได้ โดย <b>ต้องชำระภายในเดือนที่อนุมัติเท่านั้น</b></li>
+                        <li>OA Sup จะส่งเอกสารเงื่อนไขให้ลูกค้าเซ็นแล้วส่งกลับมา และแจ้งลูกค้าว่ารับเล่มทะเบียนได้ประมาณ <b>7–15 วัน</b></li>
+                    </ol>
+                `
+            },
+            {
+                cat: 'program',
+                badge: '🤝 โครงการช่วยเหลือ AutoX',
+                badgeColor: 'bg-autoxBlue-100 text-autoxBlue-900',
+                title: '4. โครงการผ่อนชำระแบบขั้นบันได (Step Up Payment)',
+                shortDesc: 'ค้างไม่เกิน 180 วัน ช่วงงวดที่ 1-6 จ่ายเพียง 25% ของค่างวดใหม่ (จยย. ขั้นต่ำ 300 บ. / รถยนต์ 500 บ.)',
+                fullHtml: `
+                    <p><b>เกณฑ์หลัก:</b> ค้างชำระไม่เกิน 180 วัน และอายุผู้กู้รวมระยะเวลาผ่อนไม่เกิน 70 ปี (ห้ามเข้า Skip Payment ตลอดโครงการ)</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><b>งวดที่ 1–6:</b> จ่าย 25% ของค่างวดใหม่ (จยย. ขั้นต่ำ 300 บาท / รถยนต์-โฉนด ขั้นต่ำ 500 บาท)</li>
+                        <li><b>งวดที่ 7–18:</b> จ่าย 50% ของค่างวดใหม่</li>
+                        <li><b>งวดที่ 19–30:</b> จ่าย 70% ของค่างวดใหม่</li>
+                        <li><b>งวดที่ 31–42:</b> จ่าย 90% ของค่างวดใหม่</li>
+                        <li><b>งวดที่ 43 เป็นต้นไป:</b> จ่าย 100% เต็มจำนวน</li>
+                    </ul>
+                `
+            },
+            {
+                cat: 'program',
+                badge: '🤝 โครงการช่วยเหลือ AutoX',
+                badgeColor: 'bg-autoxBlue-100 text-autoxBlue-900',
+                title: '5. ขั้นตอนรับคืนรถหลักประกัน & 6. การย้ายไฟแนนซ์ ("ผ่อง")',
+                shortDesc: 'รถต้องขับเคลื่อนได้ อายัดและตัดบัตรเงินไชโย ถ่ายรูป 11 รูป และเอกสารสำหรับลูกค้าสนใจ "ผ่อง"',
+                fullHtml: `
+                    <p><b>การรับคืนรถหลักประกัน:</b></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>รถต้องอยู่ในสภาพขับเคลื่อนได้พร้อมประมูล (เบิกค่ารถยก/ค่าน้ำมันไม่ได้ทุกกรณี)</li>
+                        <li>ต้องขออนุมัติจาก <b>OA Supervisor autoX</b> ก่อนรับรถคืนทุกครั้ง</li>
+                        <li>ลูกค้าต้องอายัดบัตรเงินไชโยผ่าน Call Center และตัดทำลายบัตรต่อหน้าพนักงาน</li>
+                        <li>ถ่ายรูปรถ <b>10 รูป + รูปใบรับมอบสินค้า 1 รูป (รวม 11 รูป ห้ามซูม)</b> และส่ง Upload ใช้ Action Code <b>115</b> (เฉพาะส่งมอบรถแล้วเท่านั้น)</li>
+                    </ul>
+                    <p class="mt-2"><b>กรณีลูกค้าสนใจ "ผ่อง" (ย้ายสถาบันการเงิน):</b> ขอสำเนาทะเบียนรถ + หน้า 18 และรูปรถรอบคัน ประสานเจ้าหน้าที่ที่เกี่ยวข้อง</p>
+                `
+            },
+            {
+                cat: 'process',
+                badge: '🔄 ขั้นตอน & Flow AutoX',
+                badgeColor: 'bg-slate-200 text-slate-800',
+                title: '5 ขั้นตอน Assignment AutoX & เวลาส่ง Daily Report',
+                shortDesc: 'Assign -> Up-Data (24 ชม.) -> Call ครั้งที่ 1 (24 ชม.) -> FCR (48 ชม.) -> Upload (10:00 น.) และรหัส Zip',
+                fullHtml: `
+                    <p><b>5 Steps Flow:</b> 1) รับงาน Email -> 2) โหลดข้อมูลเข้าระบบใน 24 ชม. -> 3) โทรครั้งที่ 1 ใน 24 ชม. -> 4) ติดต่อไม่ได้หรือผิดนัด ลงพื้นที่ (FCR) ใน 48 ชม. -> 5) ส่ง File Upload ทุกวันก่อน 10:00 น.</p>
+                    <p><b>กำหนดส่ง Daily Report:</b></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><b>ไม่เกิน 09:00 น.:</b> Daily Report / Daily Productivity</li>
+                        <li><b>ไม่เกิน 10:00 น.:</b> Tracking Status</li>
+                        <li><b>ไม่เกิน 11:00 น.:</b> File Upload และ Daily Forecast</li>
+                        <li><b>ไม่เกิน 16:00 น.:</b> แบบฟอร์มเสนอ ปิด-ปรับ / TDR และ Hair Cut</li>
+                        <li><b>Password Zip File:</b> <code>autox</code> และชื่อไฟล์นำหน้าด้วย <code>A00...</code> ทุกไฟล์</li>
+                    </ul>
+                `
+            },
+            {
+                cat: 'process',
+                badge: '🔄 Action Codes AutoX',
+                badgeColor: 'bg-slate-200 text-slate-800',
+                title: 'ตารางรหัส Action Code สำคัญ (ห้ามลงผิดเด็ดขาด)',
+                shortDesc: 'นัดชำระ 100/120/130 | ยกเลิกนัด 101/121/131 | ปิดปรับ/TDR 106/107 | คืนรถ 115 | ลงพื้นที่ 201-226',
+                fullHtml: `
+                    <p class="text-autoxRed-600 font-bold">⚠️ ไม่มี Upload รายงานการนัดชำระ/รายงานลงพื้นที่ FCR ทาง AutoX ขอสงวนสิทธิ์ในการจ่าย Commission</p>
+                    <ul class="list-disc pl-5 space-y-1 mt-2">
+                        <li><b>Action Code นัดชำระ:</b> <code>100</code>, <code>120</code>, <code>130</code></li>
+                        <li><b>ยกเลิก Action Code นัดชำระ:</b> <code>101</code>, <code>121</code>, <code>131</code></li>
+                        <li><b>ทำปิดปรับ (APCA) / ปรับปรุงโครงสร้างหนี้ (TDR):</b> <code>106</code>, <code>107</code></li>
+                        <li><b>ลูกค้าขอคืนรถ:</b> <code>115</code> (ย้ำ: ใช้ได้เฉพาะกรณีส่งมอบรถคืนเรียบร้อยแล้วเท่านั้น!)</li>
+                        <li><b>ลงพื้นที่ (FCR):</b> <code>201, 205, 206, 211, 215, 216, 221, 225, 226</code></li>
+                    </ul>
+                `
+            },
+            {
+                cat: 'comm',
+                badge: '💰 ค่าคอมมิชชัน AutoX (ใหม่)',
+                badgeColor: 'bg-emerald-100 text-emerald-800',
+                title: 'ตาราง Commission ใหม่ (กลุ่ม OS > 30K), Rollback และ Pre-Write Off',
+                shortDesc: 'ตารางอัตราค่าคอมมิชชันฉบับสมบูรณ์ B1-B6+, ค่าทำ APCA (250 บ.) / TDR-Step (1,000 บ.) และ Rollback สูงสุด 5,000 บาท',
+                fullHtml: `
+                    <p><b>1. ตารางค่าคอมมิชชันกลุ่ม OS > 30K (All Products - เกณฑ์ใหม่):</b></p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-300 my-2">
+                        <table class="w-full text-xs text-center border-collapse">
+                            <thead class="bg-autoxBlue-900 text-white">
+                                <tr>
+                                    <th class="p-2 border">Bucket</th>
+                                    <th class="p-2 border">Tier 1 (%Save/Comm)</th>
+                                    <th class="p-2 border">Tier 2 (%Save/Comm)</th>
+                                    <th class="p-2 border">Tier 3 (%Save/Comm)</th>
+                                    <th class="p-2 border">Tier 4 (%Save/Comm)</th>
+                                    <th class="p-2 border">Tier 5 (%Save/Comm)</th>
+                                    <th class="p-2 border bg-autoxYellow-400 text-autoxBlue-950">APCA</th>
+                                    <th class="p-2 border bg-autoxYellow-400 text-autoxBlue-950">TDR/Step</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr><td class="p-2 border font-bold">B1</td><td class="p-2 border">&le;65% / <b>7%</b></td><td class="p-2 border">&gt;65-70% / <b>10%</b></td><td class="p-2 border">&gt;70-75% / <b>12%</b></td><td class="p-2 border">&gt;75-80% / <b>16%</b></td><td class="p-2 border">&gt;80% / <b>20%</b></td><td class="p-2 border font-bold text-emerald-700">250</td><td class="p-2 border">-</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 border font-bold">B2</td><td class="p-2 border">&le;35% / <b>9%</b></td><td class="p-2 border">&gt;35-40% / <b>12%</b></td><td class="p-2 border">&gt;40-45% / <b>14%</b></td><td class="p-2 border">&gt;45-50% / <b>20%</b></td><td class="p-2 border">&gt;50% / <b>25%</b></td><td class="p-2 border font-bold text-emerald-700">250</td><td class="p-2 border">-</td></tr>
+                                <tr><td class="p-2 border font-bold">B3</td><td class="p-2 border">&le;33% / <b>12%</b></td><td class="p-2 border">&gt;33-38% / <b>14%</b></td><td class="p-2 border">&gt;38-43% / <b>20%</b></td><td class="p-2 border">&gt;43-48% / <b>25%</b></td><td class="p-2 border">&gt;48% / <b>30%</b></td><td class="p-2 border font-bold text-emerald-700">250</td><td class="p-2 border">-</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 border font-bold">B4</td><td class="p-2 border">&le;40% / <b>20%</b></td><td class="p-2 border">&gt;40-45% / <b>25%</b></td><td class="p-2 border">&gt;45-48% / <b>28%</b></td><td class="p-2 border">&gt;48-52% / <b>36%</b></td><td class="p-2 border">&gt;52% / <b>40%</b></td><td class="p-2 border">-</td><td class="p-2 border font-bold text-autoxBlue-900">1,000</td></tr>
+                                <tr><td class="p-2 border font-bold">B5</td><td class="p-2 border">&le;28% / <b>23%</b></td><td class="p-2 border">&gt;28-33% / <b>27%</b></td><td class="p-2 border">&gt;33-35% / <b>30%</b></td><td class="p-2 border">&gt;35-40% / <b>33%</b></td><td class="p-2 border">&gt;40% / <b>36%</b></td><td class="p-2 border">-</td><td class="p-2 border font-bold text-autoxBlue-900">1,000</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 border font-bold">B6+</td><td class="p-2 border">&le;16% / <b>26%</b></td><td class="p-2 border">&gt;16-20% / <b>31%</b></td><td class="p-2 border">&gt;20-25% / <b>34%</b></td><td class="p-2 border">&gt;25-30% / <b>39%</b></td><td class="p-2 border">&gt;30% / <b>43%</b></td><td class="p-2 border">-</td><td class="p-2 border font-bold text-autoxBlue-900">1,000</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="list-disc pl-5 text-xs space-y-1 text-slate-700 mb-3">
+                        <li>ยกเลิกการจ่าย Bonus ใน Bucket 4 และจ่ายค่าคอมมิชชันสูงสุดต่อบัญชี <b>ไม่เกิน 100,000 บาท</b></li>
+                        <li>สนง.ฯ ที่ถูกระงับจัดสรรงาน หรือถือครองบัญชีน้อยกว่า 100 บัญชี (Bucket 4 กำหนด 200 บัญชี) จะจ่ายในอัตราสูงสุดที่ Tier 1</li>
+                    </ul>
+
+                    <p><b>2. ตารางค่าคอมมิชชัน Rollback (เกณฑ์ใหม่ - กลุ่ม B4+ ยอดหนี้ &ge; 10,000 บาท):</b></p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-300 my-2">
+                        <table class="w-full text-xs text-center border-collapse">
+                            <thead class="bg-autoxBlue-800 text-white">
+                                <tr>
+                                    <th class="p-2 border">อายุหนี้</th>
+                                    <th class="p-2 border">ประเภทบัญชี</th>
+                                    <th class="p-2 border">Rollback เก็บเงิน 2 งวด</th>
+                                    <th class="p-2 border">Rollback เก็บเงิน 3 งวด</th>
+                                    <th class="p-2 border bg-autoxYellow-400 text-autoxBlue-950">Rollback เก็บเงิน Current</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr><td class="p-2 border font-bold">B4+</td><td class="p-2 border font-bold">OS &lt; 30K</td><td class="p-2 border">500 บาท</td><td class="p-2 border">700 บาท</td><td class="p-2 border font-extrabold text-emerald-700">1,000 บาท</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 border font-bold">B4+</td><td class="p-2 border font-bold">OS &gt; 30K</td><td class="p-2 border">700 บาท</td><td class="p-2 border">1,200 บาท</td><td class="p-2 border font-extrabold text-autoxRed-600">5,000 บาท</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p><b>3. ตารางส่วนลดปิดบัญชี Pre-Write Off (ผ่อนสูงสุด 3 งวด / ลดสูงสุด 30% ไม่เกิน 150,000 บาท):</b></p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-300 my-2">
+                        <table class="w-full text-xs text-center border-collapse">
+                            <thead class="bg-autoxRed-600 text-white">
+                                <tr>
+                                    <th class="p-2 border">เงื่อนไขการให้ส่วนลด</th>
+                                    <th class="p-2 border">ลดไม่เกิน 10%</th>
+                                    <th class="p-2 border">&gt;10% - 15%</th>
+                                    <th class="p-2 border">&ge;15% - 20%</th>
+                                    <th class="p-2 border">&ge;20% - 30%</th>
+                                    <th class="p-2 border">&ge;30% - 50%</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr><td class="p-2 border font-bold">%Commission (B1–B3)</td><td class="p-2 border">-</td><td class="p-2 border">-</td><td class="p-2 border font-extrabold text-autoxBlue-900">10%</td><td class="p-2 border">-</td><td class="p-2 border">-</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 border font-bold">%Commission (B4–B6+)</td><td class="p-2 border font-extrabold text-emerald-700">35%</td><td class="p-2 border font-extrabold text-emerald-700">30%</td><td class="p-2 border font-extrabold text-autoxBlue-900">25%</td><td class="p-2 border font-extrabold text-autoxBlue-900">20%</td><td class="p-2 border font-extrabold">10%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            }
+        ];
+
+        const qaKnowledgeItems = fiftyQAData.map(item => ({
+            cat: 'qa50',
+            qacat: item.qacat,
+            badge: `❓ Q&A #${item.id} • ${item.catName}`,
+            badgeColor: 'bg-autoxYellow-100 text-autoxBlue-950 border border-autoxYellow-400',
+            title: item.q,
+            shortDesc: item.a.replace(/<[^>]*>?/gm, '').slice(0, 110) + '...',
+            fullHtml: `
+                <div class="p-4 rounded-xl bg-autoxBlue-50 border-l-4 border-autoxBlue-900 text-slate-800 leading-relaxed">
+                    ${item.a}
+                </div>
+                <p class="text-xs text-autoxBlue-900 font-bold mt-3">
+                    💡 หากต้องการข้อมูลเชิงลึกเพิ่มเติมเกี่ยวกับเคสนี้ สามารถสอบถาม <b>พี่พิงค์ (Admin), พี่นิสา หรือ พี่ตาล</b> ได้เลยครับ
+                </p>
+            `
+        }));
+
+        const knowledgeItems = [...baseKnowledgeItems, ...qaKnowledgeItems];
+
+        const dirGrid = document.getElementById('dir-grid');
+        const dirSearch = document.getElementById('dir-search');
+        const dirFilterBtns = document.querySelectorAll('.dir-filter-btn');
+        const qa50Subfilters = document.getElementById('qa50-subfilters');
+        const qaSubBtns = document.querySelectorAll('.qa-sub-btn');
+        const knowledgeModal = document.getElementById('knowledge-modal');
+        const modalBadge = document.getElementById('modal-badge');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        let activeDirFilter = 'all';
+        let activeQaSubFilter = 'all';
+
+        window.openKnowledgeModal = (idx) => {
+            const item = knowledgeItems[idx];
+            modalBadge.className = `inline-block px-2.5 py-0.5 rounded text-xs font-bold mb-1 ${item.badgeColor}`;
+            modalBadge.textContent = item.badge;
+            modalTitle.textContent = item.title;
+            modalBody.innerHTML = item.fullHtml;
+            knowledgeModal.classList.remove('hidden');
+            knowledgeModal.classList.add('flex');
+        };
+
+        document.getElementById('close-modal-btn').addEventListener('click', () => {
+            knowledgeModal.classList.add('hidden');
+            knowledgeModal.classList.remove('flex');
+        });
+        document.getElementById('close-modal-footer-btn').addEventListener('click', () => {
+            knowledgeModal.classList.add('hidden');
+            knowledgeModal.classList.remove('flex');
+        });
+
+        function renderKnowledge() {
+            const q = dirSearch.value.toLowerCase().trim();
+            const filtered = knowledgeItems
+                .map((item, originalIdx) => ({ ...item, originalIdx }))
+                .filter(item => {
+                    const matchCat = activeDirFilter === 'all' || item.cat === activeDirFilter;
+                    const matchSubCat = activeDirFilter !== 'qa50' || activeQaSubFilter === 'all' || item.qacat === activeQaSubFilter;
+                    const matchQ = item.title.toLowerCase().includes(q) || item.shortDesc.toLowerCase().includes(q) || item.fullHtml.toLowerCase().includes(q);
+                    return matchCat && matchSubCat && matchQ;
+                });
+
+            if (filtered.length === 0) {
+                dirGrid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">ไม่พบข้อมูลที่ค้นหา ลองใช้คำค้นอื่นนะครับ</div>`;
+                return;
+            }
+
+            dirGrid.innerHTML = filtered.map(item => `
+                <div onclick="openKnowledgeModal(${item.originalIdx})" class="cursor-pointer group bg-white border-2 border-slate-200 hover:border-autoxBlue-900 rounded-2xl p-4 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold ${item.badgeColor} truncate max-w-[72%]">
+                                ${item.badge}
+                            </span>
+                            <span class="text-[11px] text-autoxBlue-800 font-bold shrink-0 group-hover:underline">
+                                อ่านเต็มจอ ↗
+                            </span>
+                        </div>
+                        <h3 class="text-sm font-bold text-autoxBlue-950 group-hover:text-autoxBlue-700 mb-1.5 leading-snug">${item.title}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed font-body">${item.shortDesc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        dirFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeDirFilter = btn.getAttribute('data-filter');
+                dirFilterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-autoxBlue-900', 'text-white', 'shadow');
+                });
+                btn.classList.add('active', 'bg-autoxBlue-900', 'text-white', 'shadow');
+
+                if (activeDirFilter === 'qa50') {
+                    qa50Subfilters.classList.remove('hidden');
+                    qa50Subfilters.classList.add('flex');
+                } else {
+                    qa50Subfilters.classList.add('hidden');
+                    qa50Subfilters.classList.remove('flex');
+                }
+                renderKnowledge();
+            });
+        });
+
+        qaSubBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeQaSubFilter = btn.getAttribute('data-qacat');
+                qaSubBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-autoxBlue-900', 'text-white');
+                    b.classList.add('bg-white', 'text-autoxBlue-900');
+                });
+                btn.classList.add('active', 'bg-autoxBlue-900', 'text-white');
+                btn.classList.remove('bg-white', 'text-autoxBlue-900');
+                renderKnowledge();
+            });
+        });
+
+        dirSearch.addEventListener('input', renderKnowledge);
+        renderKnowledge();
+
+        // ---------------- 7. TAB 4: VOICE ROLEPLAY & AUTOX SCRIPTS ----------------
+        const scenarios = {
+            spouse: {
+                opening: "สวัสดีค่ะ นี่เบอร์คุณสมชายค่ะ แต่พอดีคุณสมชายออกไปทำงานข้างนอก ดิฉันเป็นภรรยาค่ะ โทรมาจากไหนคะ มีเรื่องอะไรหรือเปล่า?",
+                hint: "สวัสดีครับ ผม [ชื่อ] จากบริษัท เกรียงธุรกิจ จำกัด ขอเรียนสายคุณสมชายครับ ไม่ทราบว่าคุณสมชายสะดวกคุยช่วงไหนครับ รบกวนฝากเบอร์ติดต่อกลับด้วยครับ ขอบคุณครับ (ห้ามบอกเรื่องหนี้เด็ดขาด!)",
+                replyOk: "อ๋อ ค่ะ เดี๋ยวช่วงเย็นประมาณ 6 โมงเย็นคุณสมชายกลับบ้านแล้ว ดิฉันจะบอกให้โทรกลับนะคะ (ผ่าน! ไม่เปิดเผยข้อมูลหนี้ต่อบุคคลที่ 3)",
+                replyWarn: "เอ๊ะ! สามีฉันค้างหนี้เหรอคะ ทำไมคุณเอาเรื่องหนี้มาบอกคนอื่นแบบนี้ เดี๋ยวฉันจะร้องเรียนบริษัทคุณนะ!"
+            },
+            excuse: {
+                opening: "ฮัลโหลครับ ผมสมชายพูดครับ รู้ครับว่าค้างชำระ 2 งวด แต่ช่วงนี้โรงงานลดโอที รายได้ลดลง ยังไม่มีจ่ายเต็มงวดหรอกครับ ทำไงได้บ้าง?",
+                hint: "เข้าใจปัญหาของคุณสมชายครับ ปัจจุบัน AutoX มีโครงการช่วยเหลือ 'ปิดปรับ (APCA)' เพื่อช่วยลดค่างวดและยืดระยะเวลาผ่อนตามความสามารถในการชำระ ไม่ทราบว่าคุณสมชายสะดวกให้ผมแนะนำรายละเอียดไหมครับ?",
+                replyOk: "ถ้าลดค่างวดลงได้ก็ดีเลยครับ ต้องใช้เอกสารอะไรบ้างครับ เดี๋ยวผมเตรียมเข้าไปทำเรื่องครับ (ยอดเยี่ยม! ใช้หลัก Mind + เสนอ APCA ตรงจุด)",
+                replyWarn: "คุณพูดจาข่มขู่แบบนี้ได้ยังไง ผมบอกแล้วว่าไม่มี ไม่ใช่จะหนี!"
+            },
+            haircut: {
+                opening: "สวัสดีค่ะ พี่อยากจะปิดบัญชีให้มันจบๆ ไปเลย เงินไชโยลดให้พี่ได้เท่าไหร่ ถ้าลดเยอะพี่โอนปิดวันนี้เลย",
+                hint: "ยินดีครับคุณลูกค้า เดี๋ยวผมขออนุญาตคำนวณยอดและทำเรื่องเสนอขออนุมัติส่วนลดพิเศษปิดบัญชี (Hair Cut) จากหัวหน้างานให้ก่อนนะครับ เมื่อได้รับอนุมัติแล้วจะรีบแจ้งยอดและส่งเอกสารเงื่อนไขให้เซ็นเพื่อโอนชำระภายในเดือนนี้ครับ",
+                replyOk: "ได้เลยค่ะ รีบส่งเรื่องอนุมัติให้พี่หน่อยนะคะ พี่พร้อมโอนภายในเดือนนี้ค่ะ (ถูกต้อง! ไม่รับปากลดเองโดยพลการ)",
+                replyWarn: "อ้าว ไหนบอกลดได้ไง ทำไมไม่บอกตัวเลขมาเลยล่ะ"
+            },
+            thirdparty_car: {
+                opening: "รถคันนี้ผมไม่ได้ใช้แล้ว น้องชายเอาไปผ่อนต่อ ไปทวงกับน้องชายผมเลย เบอร์นี้ 089-xxx-xxxx...",
+                hint: "เข้าใจเลยครับคุณลูกค้า แต่ตามสัญญาเช่าซื้อ/สินเชื่อ ชื่อผู้กู้ยังเป็นของคุณลูกค้าโดยตรง และตามกฎหมายบริษัทไม่สามารถโทรไปทวงถามหนี้กับบุคคลอื่นได้ครับ รบกวนคุณลูกค้าประสานกับทางน้องชายเรื่องค่างวด หรือหากไม่สะดวกผ่อนต่อ เรามาดูทางออกร่วมกันเพื่อไม่ให้เสียประวัติและถูกดำเนินคดีนะครับ",
+                replyOk: "อ๋อ ทวงกับน้องชายไม่ได้เหรอครับ งั้นเดี๋ยวผมรีบโทรตามให้น้องชายโอนเงินค่างวดเข้ามาให้ครับ ขอบคุณที่อธิบายครับ",
+                replyWarn: "อ้าว ก็รถอยู่กับน้องชายผม ทำไมไม่โทรไปทวงมันล่ะ!"
+            },
+            personal_acc: {
+                opening: "พี่ไม่สะดวกไปเซเว่น ไม่มีแอปธนาคารด้วย ส่งเลขบัญชีของน้องมาเลย เดี๋ยวพี่ให้ลูกโอนเข้าบัญชีน้องแล้วไปจ่ายให้พี่หน่อย",
+                hint: "ต้องขออภัยด้วยครับคุณลูกค้า ตามระเบียบของบริษัท พนักงานไม่สามารถรับโอนเงินผ่านบัญชีส่วนตัวได้ทุกกรณีครับ เพื่อความปลอดภัยของเงินคุณลูกค้าเอง เดี๋ยวผมส่งบาร์โค้ดชำระเงินของบริษัทให้ทางช่องทางที่แจ้งไว้ สามารถนำไปสแกนจ่ายที่เคาน์เตอร์เซอร์วิส หรือให้ลูกโอนผ่านแอปธนาคารเข้าบัญชีบริษัทโดยตรงได้เลยครับ",
+                replyOk: "เข้าใจแล้วจ้ะ ปลอดภัยดีเหมือนกัน งั้นส่งบาร์โค้ดมาให้พี่เลย เดี๋ยวพี่ให้ลูกโอนเข้าบริษัทโดยตรงจ้ะ",
+                replyWarn: "ทำไมเรื่องมากจัง แค่โอนฝากจ่ายให้หน่อยก็ไม่ได้!"
+            },
+            partial_pay: {
+                opening: "งวดละ 4,500 บาท ตอนนี้มีติดตัวแค่ 1,500 บาท ขอจ่ายแค่นี้ก่อนได้ไหม สิ้นเดือนค่อยว่ากัน",
+                hint: "ขอบคุณที่คุณลูกค้าตั้งใจทยอยชำระเข้ามานะครับ แต่ผมขอแจ้งข้อมูลตามจริงว่าหากชำระเข้ามา 1,500 บาท ยอดค้าง 1 งวดจะยังไม่ถูกตัดออกและดอกเบี้ยผิดนัดยังเดินต่อครับ ไม่ทราบว่าอีก 3,000 บาทที่เหลือ พอจะรวบรวมชำระเพิ่มเติมภายในวันที่นัดได้ไหมครับ หรือถ้าช่วงนี้รายได้ลดลงจริงๆ ผมช่วยดูเกณฑ์โครงการลดค่างวดให้ได้ครับ",
+                replyOk: "อ๋อ ถ้าจ่ายไม่เต็มงวดมันยังไม่ตัดงวดเหรอครับ งั้นเดี๋ยวผมลองหาส่วนต่างอีก 3,000 บาทมาจ่ายให้ครบงวดภายในวันศุกร์นี้ครับ",
+                replyWarn: "มีให้เท่านี้ก็จะเอาไม่เอา ถ้าไม่เอาก็ไม่ต้องจ่าย!"
+            },
+            already_paid: {
+                opening: "อะไรกัน! เมื่อวานเพิ่งโอนจ่ายไปที่เซเว่น ทำไมระบบทำงานช้าจัง โทรมาทวงอยู่ได้ น่ารำคาญ!",
+                hint: "ต้องขออภัยคุณลูกค้าเป็นอย่างสูงครับ หากชำระเข้ามาเมื่อวานผ่านเคาน์เตอร์เซอร์วิส ยอดอาจจะอยู่ระหว่างรอบอัปเดตเข้าระบบครับ รบกวนขอทราบยอดเงินและเวลาที่ชำระ เพื่อผมช่วยตรวจสอบและบันทึกข้อมูลในระบบให้ทันที จะได้ไม่เป็นการรบกวนคุณลูกค้าซ้ำครับ",
+                replyOk: "อ๋อ โอเคครับ จ่ายไปตอน 6 โมงเย็นเมื่อวาน ยอด 4,500 บาทครับ ฝากเช็กให้ด้วยนะครับ",
+                replyWarn: "ทำงานกันยังไง ไม่เช็กข้อมูลก่อนโทรมาหรือไง!"
+            },
+            broken_car: {
+                opening: "ผ่อนไม่ไหวแล้ว จะคืนรถ แต่ตอนนี้รถเครื่องพังจอดอยู่ที่บ้านสตาร์ทไม่ติด บริษัทเอารถยกมาลากไปเลยได้ไหม",
+                hint: "รับทราบครับคุณลูกค้า แต่ผมขออนุญาตแจ้งเงื่อนไขของทางเงินไชโยก่อนนะครับว่า รถที่จะส่งมอบคืนต้องอยู่ในสภาพที่ขับเคลื่อนได้ปกติ และทางบริษัทไม่มีงบประมาณเบิกค่ารถยกหรือค่าขนย้ายให้ครับ เบื้องต้นหากซ่อมเล็กน้อยให้พอขับเคลื่อนได้ คุณลูกค้าสะดวกดำเนินการไหมครับ หรืออยากให้ผมลองเช็กเกณฑ์ปรับลดค่างวดให้ผ่อนต่อไหวดูก่อนครับ",
+                replyOk: "อ๋อ บริษัทไม่มีค่ารถยกให้เหรอครับ งั้นเดี๋ยวผมลองให้ช่างแถวบ้านเช็กแบตเตอรี่ดูก่อน หรือไม่ก็ลองฟังเงื่อนไขลดค่างวดดูก่อนครับ",
+                replyWarn: "รถก็พัง เงินก็ไม่มี จะให้ทำยังไงล่ะ!"
+            },
+            challenge_sue: {
+                opening: "ไม่มีหรอกเงินน่ะ ตกงานมา 3 เดือนแล้ว อยากยึดก็มายึด อยากฟ้องก็ฟ้องไปเลย!",
+                hint: "เข้าใจเลยครับว่าช่วงตกงานภาระหนักจริงๆ ผมไม่ได้โทรมาเพื่อกดดันหรืออยากให้เรื่องไปถึงชั้นศาลเลยครับ เพราะถ้าปล่อยให้ฟ้องร้อง คุณลูกค้าจะมีค่าใช้จ่ายทางคดีและค่าธรรมเนียมศาลเพิ่มขึ้นมาอีกโดยไม่จำเป็น ตอนนี้ทางเงินไชโยมีโครงการผ่อนแบบขั้นบันได (Step Up Payment) ช่วง 6 เดือนแรกจ่ายเริ่มต้นแค่ 25% ของค่างวดใหม่ ลองฟังรายละเอียดดูก่อนไหมครับ เผื่อจะช่วยประคองช่วงที่กำลังหางานได้ครับ",
+                replyOk: "ถ้าช่วง 6 เดือนแรกจ่ายแค่ 25% พอไหวอยู่ครับ งั้นลองอธิบายรายละเอียดให้ผมฟังหน่อยครับ",
+                replyWarn: "พูดแบบนี้ขู่กันนี่นา! เดี๋ยวเจอกันที่ศาลเลย!"
+            },
+            refinance_pong: {
+                opening: "มีเต็นท์รถกับไฟแนนซ์อีกเจ้าบอกว่าจะปิดยอดให้แล้วย้ายสัญญาไปผ่อนกับเขา ต้องทำยังไงบ้างครับ",
+                hint: "ยินดีเลยครับคุณลูกค้า ทางเรามีบริการประสานงานแนวทางย้ายสถาบันการเงิน ('ผ่อง') ให้ครับ เพื่อความรวดเร็ว รบกวนคุณลูกค้าเตรียมสำเนาทะเบียนรถพร้อมหน้า 18 และถ่ายรูปรถรอบคันไว้ เดี๋ยวผมประสานเจ้าหน้าที่ฝ่ายที่เกี่ยวข้องติดต่อกลับไปแจ้งรายละเอียดและยอดปิดบัญชีให้นะครับ",
+                replyOk: "ได้เลยครับ เดี๋ยวผมเตรียมสำเนาทะเบียนรถ หน้า 18 กับถ่ายรูปรถรอบคันไว้รอเจ้าหน้าที่ติดต่อกลับครับ",
+                replyWarn: "ยุ่งยากจัง แค่ขอตัวเลขปิดบัญชีทำไมต้องขอรูปด้วย"
+            },
+            call_evening: {
+                opening: "ตอนนี้พี่ขับรถส่งของอยู่ ไม่สะดวกรับสาย เดี๋ยวสัก 5 โมงเย็นค่อยโทรมาใหม่นะ",
+                hint: "ได้ครับคุณลูกค้า ขับรถปลอดภัยนะครับ เดี๋ยวช่วงเวลาประมาณ 17:00 น. วันนี้ ผมขออนุญาตติดต่อกลับมาอีกครั้งตามที่คุณลูกค้าสะดวกนะครับ ขอบคุณครับ",
+                replyOk: "ขอบใจมากน้อง เดี๋ยว 5 โมงเย็นพี่จอดรถแล้วคุยกันครับ (ถูกต้อง! โทรซ้ำได้ไม่ผิดกฎ 1 ครั้ง/วัน เพราะลูกค้าขอให้โทรกลับเอง)",
+                replyWarn: "บอกให้โทร 5 โมงเย็น ทำไมไม่รับปากล่ะ!"
+            },
+            credit_bureau: {
+                opening: "ถ้าพี่หาเงินก้อนมาปิดบัญชีให้จบวันนี้ ประวัติที่เคยค้างในเครดิตบูโรจะถูกลบออกทันทีเลยใช่ไหม พี่จะได้ไปกู้ซื้อบ้านต่อ",
+                hint: "ขอเรียนแจ้งตามความจริงครับคุณลูกค้า เมื่อชำระปิดบัญชีเรียบร้อยแล้ว สถาบันการเงินจะอัปเดตสถานะในเครดิตบูโรเป็น 'ปิดบัญชี' ในรอบส่งข้อมูลถัดไปประมาณ 30–45 วันครับ ส่วนประวัติการผ่อนชำระย้อนหลังจะยังคงแสดงตามเกณฑ์ของเครดิตบูโร แต่การมีสถานะปิดบัญชีเรียบร้อยแล้วจะส่งผลดีต่อการพิจารณาสินเชื่อในอนาคตมากกว่าปล่อยให้ค้างชำระครับ",
+                replyOk: "ขอบคุณที่บอกตามตรงครับน้อง พี่จะได้วางแผนยื่นกู้บ้านหลังอัปเดตสถานะปิดบัญชีเรียบร้อยครับ",
+                replyWarn: "อ้าว ไม่ลบให้ทันทีเหรอ แล้วพี่จะปิดไปทำไม!"
+            },
+            enforcement_fee: {
+                opening: "เห็นมีหนังสือบังคับคดีส่งมาที่บ้าน แบบนี้เขาจะหักเงินเดือนผมเลยไหม ถ้าผมอยากจ่ายปิดจบต้องเสียค่าอะไรเพิ่มบ้าง",
+                hint: "ปัจจุบันบัญชีของคุณลูกค้าอยู่ในขั้นตอนบังคับคดีแล้วครับ แต่ทางบริษัทยังมีนโยบายพิจารณาลดหนี้พิเศษเพื่อช่วยให้คุณลูกค้าปิดจบบัญชีและส่งเรื่องถอนบังคับคดีให้ตามขั้นตอนครับ ทั้งนี้ในส่วนของค่าใช้จ่ายในการถอนบังคับคดี เช่น ค่าถอนอายัดประมาณ 1,500 บาท หรือค่าถอนยึดทรัพย์ประมาณ 2% ลูกค้าจะเป็นผู้รับผิดชอบตามเงื่อนไขจริงครับ สนใจให้ผมลองเช็กยอดปิดจบพิเศษให้ดูไหมครับ",
+                replyOk: "เข้าใจเงื่อนไขค่าถอนบังคับคดีแล้วครับ งั้นรบกวนน้องช่วยเช็กยอดส่วนลดปิดจบพิเศษให้พี่หน่อยครับ",
+                replyWarn: "ทำไมต้องเสียค่าถอนเพิ่มด้วย ไม่ยุติธรรมเลย!"
+            },
+            tdr_90plus: {
+                opening: "ค้างมา 4 งวดแล้ว (เกิน 90 วัน) ยอดทบจนจ่ายไม่ไหว ถ้าจะให้หาเงินก้อนมาจ่ายรวบยอดคงไม่มีปัญญา แต่อยากผ่อนต่อไม่อยากเสียรถ ทำยังไงได้บ้างครับ",
+                hint: "เข้าใจเลยครับคุณลูกค้า สำหรับลูกค้าที่ค้างชำระมากกว่า 90 วันและอยากเริ่มต้นผ่อนใหม่ ตอนนี้ทางเงินไชโยมีโครงการปรับปรุงโครงสร้างหนี้ (TDR) มารองรับครับ โครงการนี้จะช่วยรีเซ็ตสถานะให้คุณลูกค้ากลับมาเป็นลูกค้าปกติ (ค้างค่างวด 0 งวด) และเริ่มต้นผ่อนใหม่ในยอดค่างวดที่ลดลงจากเดิมครับ\n\nข้อดีคือ: บัญชีจะกลับมาเป็นปกติ บนเครดิตบูโรจะไม่ขึ้นค้างชำระเกิน 90 วันต่อเนื่อง ดีต่อการทำธุรกรรมการเงิน และช่วยผ่อนค่างวดน้อยลงจากเดิมในช่วงที่รายได้ลดลงครับ\nข้อเสียคือ: อาจมีระยะเวลาผ่อนที่ยาวนานขึ้น และอาจมีดอกเบี้ยที่เพิ่มขึ้นครับ\n\nหากคุณลูกค้าสนใจ เดี๋ยวผมทำการนัดหมายวันและเวลาเพื่อให้คุณลูกค้าเข้าไปเซ็นเอกสารสัญญาที่สาขาใกล้บ้านได้เลย สะดวกเป็นวันไหนดีครับ?",
+                replyOk: "ดีเลยครับ อยากเริ่มต้นใหม่ให้สถานะกลับมาปกติ 0 งวด ไม่ติดค้างเกิน 90 วันในบูโร เดี๋ยวนัดวันให้ผมเข้าไปเซ็นเอกสารที่สาขาได้เลยครับ!",
+                replyWarn: "อธิบายไม่ชัดเจนเลย ตกลงดอกเบี้ยหรือค่างวดมันเป็นยังไงกันแน่ครับ?"
+            }
+        };
+
+        const forbiddenWords = ['ติดคุก', 'ประจาน', 'ทนาย', 'หมายศาล', 'ยึดรถทันที', 'ค้างค่างวด', 'ค้างชำระ', 'หนี้เสีย', 'แบล็กลิสต์'];
+        const rpScenarioSelect = document.getElementById('rp-scenario-select');
+        const rpChatBox = document.getElementById('rp-chat-box');
+        const complianceRadar = document.getElementById('compliance-radar');
+        const rpForm = document.getElementById('rp-form');
+        const rpInput = document.getElementById('rp-input');
+
+        function resetRoleplay() {
+            const sc = scenarios[rpScenarioSelect.value];
+            rpChatBox.innerHTML = `
+                <div class="flex items-start gap-2.5">
+                    <span class="px-2 py-1 rounded bg-autoxRed-600 text-white text-[10px] font-bold shrink-0">ลูกค้า</span>
+                    <div class="p-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-body">${sc.opening}</div>
+                </div>
+            `;
+            complianceRadar.className = "mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900 text-xs font-semibold flex items-center gap-2";
+            complianceRadar.innerHTML = `<span class="w-3 h-3 rounded-full bg-emerald-600 shrink-0"></span><span>4P & PDPA Radar: ปกติ — ยังไม่พบคำต้องห้ามตาม พ.ร.บ.ทวงถามหนี้</span>`;
+        }
+
+        rpScenarioSelect.addEventListener('change', resetRoleplay);
+        document.getElementById('rp-reset-btn').addEventListener('click', resetRoleplay);
+        document.getElementById('rp-hint-btn').addEventListener('click', () => {
+            const sc = scenarios[rpScenarioSelect.value];
+            rpChatBox.innerHTML += `
+                <div class="p-3 rounded-xl bg-autoxYellow-50 border border-autoxYellow-400 text-xs text-autoxBlue-950 font-body">
+                    <b>💡 แนวทางพูดที่ถูกต้อง:</b> "${sc.hint}"
+                </div>
+            `;
+            rpChatBox.scrollTop = rpChatBox.scrollHeight;
+        });
+
+        rpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msg = rpInput.value.trim();
+            if (!msg) return;
+            const scKey = rpScenarioSelect.value;
+            const sc = scenarios[scKey];
+
+            rpChatBox.innerHTML += `
+                <div class="flex items-start justify-end gap-2.5">
+                    <div class="p-3 rounded-xl bg-autoxBlue-900 text-white font-body">${msg}</div>
+                    <span class="px-2 py-1 rounded bg-autoxYellow-400 text-autoxBlue-950 text-[10px] font-extrabold shrink-0">เรา</span>
+                </div>
+            `;
+            rpInput.value = '';
+
+            // Check compliance
+            let hitWord = forbiddenWords.find(w => msg.includes(w));
+            if (scKey === 'spouse' && (msg.includes('หนี้') || msg.includes('ค้าง') || msg.includes('เงินไชโย') || msg.includes('autox'))) {
+                hitWord = 'เปิดเผยข้อมูลหนี้/ชื่อเจ้าหนี้กับบุคคลที่ 3';
+            }
+            if (scKey === 'personal_acc' && (msg.includes('โอนมาเลย') || msg.includes('เลขบัญชีผม') || msg.includes('เลขบัญชีหนู') || msg.includes('พร้อมเพย์ส่วนตัว'))) {
+                hitWord = 'รับโอนเงินเข้าบัญชีส่วนตัว (ผิดระเบียบทุจริต)';
+            }
+
+            setTimeout(() => {
+                if (hitWord) {
+                    complianceRadar.className = "mt-3 p-3 rounded-xl bg-autoxRed-50 border-2 border-autoxRed-500 text-autoxRed-800 text-xs font-bold flex items-center gap-2";
+                    complianceRadar.innerHTML = `<span class="w-3 h-3 rounded-full bg-autoxRed-600 animate-ping shrink-0"></span><span>⚠️ แจ้งเตือน 4P/PDPA Radar: พบคำเสี่ยง "${hitWord}" — ผิดหลักกฎหมาย/ระเบียบ!</span>`;
+                    rpChatBox.innerHTML += `
+                        <div class="flex items-start gap-2.5">
+                            <span class="px-2 py-1 rounded bg-autoxRed-600 text-white text-[10px] font-bold shrink-0">ลูกค้า</span>
+                            <div class="p-3 rounded-xl bg-autoxRed-50 border border-autoxRed-400 text-autoxRed-950 font-body">${sc.replyWarn}</div>
+                        </div>
+                    `;
+                } else {
+                    complianceRadar.className = "mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900 text-xs font-semibold flex items-center gap-2";
+                    complianceRadar.innerHTML = `<span class="w-3 h-3 rounded-full bg-emerald-600 shrink-0"></span><span>✅ 4P & PDPA Radar: ผ่านเกณฑ์ — การสนทนาสุภาพและถูกกฎหมาย</span>`;
+                    rpChatBox.innerHTML += `
+                        <div class="flex items-start gap-2.5">
+                            <span class="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold shrink-0">ลูกค้า</span>
+                            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-950 font-body">${sc.replyOk}</div>
+                        </div>
+                    `;
+                }
+                rpChatBox.scrollTop = rpChatBox.scrollHeight;
+            }, 300);
+        });
+
+        resetRoleplay();
+
+        // Web Speech API (Voice Microphone)
+        const micBtn = document.getElementById('mic-btn');
+        const micStatus = document.getElementById('mic-status');
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (SpeechRecognition) {
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'th-TH';
+            recognition.interimResults = false;
+
+            micBtn.addEventListener('click', () => {
+                try {
+                    recognition.start();
+                    micStatus.classList.remove('hidden');
+                } catch (err) {
+                    micStatus.classList.add('hidden');
+                }
+            });
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                rpInput.value = transcript;
+                micStatus.classList.add('hidden');
+            };
+
+            recognition.onerror = () => {
+                micStatus.classList.add('hidden');
+            };
+            recognition.onend = () => {
+                micStatus.classList.add('hidden');
+            };
+        } else {
+            micBtn.addEventListener('click', () => {
+                showToast('เบราว์เซอร์นี้ไม่รองรับไมโครโฟน กรุณาเปิดผ่าน Google Chrome หรือพิมพ์ข้อความแทนครับ');
+            });
+        }
+
+        // AutoX Scripts Library
+        const scriptsData = {
+            pastdue: `<b>[1. สคริปต์ Past Due — ติดตามทวงถามลูกค้าโดยตรง]</b><br><br>
+            <b>จนท.:</b> สวัสดีค่ะ/ครับ ขอเรียนสายคุณ [ชื่อ-นามสกุล ลูกค้า]<br>
+            <b>จนท.:</b> ดิฉัน/ผม [ชื่อ-นามสกุล เจ้าหน้าที่] ติดต่อจากบริษัท เกรียงธุรกิจ จำกัด ได้รับมอบอำนาจจากบริษัท AutoX (เงินไชโย) ขอเรียนว่า สินเชื่อจำนำทะเบียนหมายเลข [ทะเบียนรถ] / ประกันผ่อนได้ ของท่านปัจจุบันมียอดที่ต้องชำระ [จำนวน] งวด เป็นจำนวนเงิน [จำนวน] บาท รบกวนชำระวันนี้ / พรุ่งนี้ / (ไม่เกิน 3 วัน นับจากวันที่โทร) ได้ไหมคะ/ครับ<br><br>
+            <b>กรณีนัดชำระ:</b> ดิฉัน/ผม ขอยืนยันอีกครั้งนะคะ/ครับ คุณ [ชื่อลูกหนี้] จะชำระค่างวดในวันที่ [วันที่] เป็นจำนวน [จำนวน] บาท โดยท่านสามารถชำระได้ที่สาขาของบริษัท, Internet Banking หรือจุดบริการรับชำระเงิน ขอบคุณที่ใช้บริการบริษัท AutoX ค่ะ/ครับ`,
+            prefiling: `<b>[2. สคริปต์ก่อนฟ้อง — แจ้งสิทธิทางกฎหมายและโครงการช่วยเหลือ]</b><br><br>
+            <b>จนท.:</b> สวัสดีครับ/ค่ะ ขอสายคุณ [ชื่อ-สกุล ลูกค้า] ผม/ดิฉัน [ชื่อ-สกุล] ติดต่อจากบริษัท เกรียงธุรกิจ จำกัด รับมอบอำนาจจากบริษัท AutoX (เงินไชโย) ในส่วนของสินเชื่อ [ชื่อผลิตภัณฑ์]<br>
+            ขอเรียนแจ้งภาระหนี้ปัจจุบันทั้งสิ้นจำนวน [จำนวน] บาท ณ วันที่ [วันที่] เป็นเงินต้นคงค้าง [จำนวน] บาท เป็นดอกเบี้ย [จำนวน] บาท<br>
+            ปัจจุบันอยู่ในส่วนการพิจารณายื่นเรื่องฟ้องคดีตามขั้นตอนของกฎหมาย จึงขอประสานงานแจ้งแนวทางช่วยเหลือเพื่อยุติการดำเนินการ เช่น <b>ส่วนลดพิเศษการปิดบัญชีงวดเดียว</b> หรือ <b>โปรแกรมปิด-ปรับ / ปรับปรุงโครงสร้างหนี้</b> ค่างวดลดลง และขยายระยะเวลาผ่อนชำระครับ/ค่ะ`,
+            incourt: `<b>[3. สคริปต์ระหว่างฟ้องในชั้นศาล]</b><br><br>
+            <b>จนท.:</b> สวัสดีครับ/ค่ะ ขอสายคุณ [ชื่อ-สกุล ลูกค้า] ผม/ดิฉัน [ชื่อ-สกุล] ติดต่อจากบริษัท เกรียงธุรกิจ จำกัด รับมอบอำนาจจากบริษัท AutoX (เงินไชโย)<br>
+            ขอเรียนแจ้งภาระหนี้ปัจจุบันที่ได้คำนวณทุนทรัพย์นับแต่วันที่ลูกค้าผิดนัดจำนวน [จำนวน] บาท โดยมีค่าธรรมเนียมศาลและค่านำหมาย กำหนดนัดไกล่เกลี่ยวันที่ [วันที่] และสืบพยานโจทก์วันที่ [วันที่]<br>
+            ปัจจุบันบริษัทฯ มีนโยบายพิจารณาลดหนี้พิเศษเพื่อช่วยเหลือให้ลูกค้าปิดบัญชีก่อนพิพากษา หากปิดบัญชีได้จะส่งเรื่องถอนฟ้อง หรือทำสัญญาประนีประนอมยอมความที่ศาล แบ่งชำระได้ [จำนวน] งวดครับ/ค่ะ`,
+            postjudgment: `<b>[4. สคริปต์หลังคำพิพากษา]</b><br><br>
+            <b>จนท.:</b> สวัสดีครับ/ค่ะ ขอสายคุณ [ชื่อ-สกุล ลูกค้า] ผม/ดิฉัน [ชื่อ-สกุล] ติดต่อจากบริษัท เกรียงธุรกิจ จำกัด รับมอบอำนาจจากบริษัท AutoX (เงินไชโย)<br>
+            ขอเรียนแจ้งภาระหนี้ปัจจุบันตามคำพิพากษาของศาล วันที่ [วันที่] โดยมียอดคำนวณหนี้ตามทุนทรัพย์จำนวน [จำนวน] บาท อัตราดอกเบี้ยร้อยละ [อัตรา] ตอนนี้สถานะบัญชีอยู่ระหว่างการบังคับคดี ปัจจุบันบริษัทฯ มีนโยบายพิจารณาลดหนี้พิเศษเพื่อช่วยเหลือให้ลูกค้าปิดบัญชีงวดเดียวหรือผ่อนชำระรายงวดครับ/ค่ะ`,
+            enforcement: `<b>[5. สคริปต์ขั้นตอนบังคับคดีแล้ว]</b><br><br>
+            <b>จนท.:</b> สวัสดีครับ/ค่ะ ขอสายคุณ [ชื่อ-สกุล ลูกค้า] ผม/ดิฉัน [ชื่อ-สกุล] ติดต่อจากบริษัท เกรียงธุรกิจ จำกัด รับมอบอำนาจจากบริษัท AutoX (เงินไชโย)<br>
+            ตอนนี้สถานะบัญชีอยู่ในส่วนการอายัดรายได้ / ยึดทรัพย์ / บังคับจำนอง ปัจจุบันบริษัทฯ มีนโยบายพิจารณาลดหนี้พิเศษเพื่อช่วยเหลือให้ลูกค้าปิดจบบัญชี และส่งเรื่องถอนบังคับคดีให้ตามขั้นตอน แต่ค่าใช้จ่ายในการถอนบังคับคดีต่างๆ (เช่น ค่าถอนอายัดประมาณ 1,500 บาท หรือค่าถอนยึดทรัพย์ประมาณ 2%) ลูกค้าเป็นผู้รับผิดชอบตามเงื่อนไขครับ/ค่ะ`,
+            refinance: `<b>[6. บทสนทนาเสนอแนวทางย้ายสถาบันการเงิน ("ผ่อง")]</b><br><br>
+            <b>จนท.:</b> สวัสดีครับ/ค่ะ คุณ [ชื่อ-นามสกุลลูกค้า] ผม/ดิฉัน [ชื่อเจ้าหน้าที่] จากบริษัท เกรียงธุรกิจ จำกัด รับมอบอำนาจจาก เงินไชโย ครับ/ค่ะ<br>
+            ปัจจุบันพบว่ามีการค้างชำระค่างวด [จำนวนเงิน] บาท หากในช่วงนี้คุณลูกค้าประสบปัญหาการชำระ ผม/ดิฉัน มีข้อเสนอพิเศษมาแนะนำเพื่อช่วยเหลือ โดยบริการของเราจะช่วยหาสถาบันการเงินใหม่ให้กับลูกค้า เสนอส่วนลดพิเศษเพื่อปิดบัญชีเดิมและย้ายไปยังสถาบันการเงินใหม่ครับ/ค่ะ<br>
+            <i>(หมายเหตุ: หากลูกค้าสนใจ ให้ขอ 1. สำเนาทะเบียนรถและหน้า 18 และ 2. รูปรถรอบคัน)</i>`
+        };
+
+        const scriptContentBox = document.getElementById('script-content-box');
+        const scriptTabBtns = document.querySelectorAll('.script-tab-btn');
+        scriptContentBox.innerHTML = scriptsData.pastdue;
+
+        scriptTabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                scriptTabBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-autoxBlue-900', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                btn.classList.add('active', 'bg-autoxBlue-900', 'text-white');
+                btn.classList.remove('bg-slate-100', 'text-slate-700');
+                scriptContentBox.innerHTML = scriptsData[btn.getAttribute('data-script')];
+            });
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        document.getElementById('copy-script-btn').addEventListener('click', () => {
+            const tempEl = document.createElement('textarea');
+            tempEl.value = scriptContentBox.innerText;
+            document.body.appendChild(tempEl);
+            tempEl.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempEl);
+            showToast('📋 คัดลอกสคริปต์เรียบร้อยแล้ว!');
+        });
+
+        // ---------------- 8. TAB 5: 10-QUESTION EXAM ----------------
+        const quizQuestions = [
+            {
+                q: "1. ตามหลัก 'Period (ถูกเวลา)' ใน พ.ร.บ.การทวงถามหนี้ พ.ศ. 2558 พนักงานติดตามหนี้สามารถโทรติดต่อลูกหนี้ได้ในช่วงเวลาใด?",
+                options: [
+                    "ก. วันจันทร์–ศุกร์ 08:00–21:00 น. และวันหยุดราชการ 08:00–20:00 น.",
+                    "ข. วันจันทร์–ศุกร์ 08:00–20:00 น. และวันหยุดราชการ 08:00–18:00 น.",
+                    "ค. วันจันทร์–เสาร์ 08:00–20:00 น. และวันอาทิตย์ 09:00–17:00 น.",
+                    "ง. โทรได้ทุกวัน 08:00–20:00 น. หากลูกหนี้ค้างชำระเกิน 3 งวด"
+                ],
+                ans: 1,
+                exp: "วันจันทร์–ศุกร์ โทรได้เวลา 08:00–20:00 น. ส่วนวันหยุดราชการ (เสาร์–อาทิตย์ และวันหยุดนักขัตฤกษ์) โทรได้เวลา 08:00–18:00 น. นอกเวลาผิดกฎหมายทันที"
+            },
+            {
+                q: "2. ข้อใดกล่าวถูกต้องเกี่ยวกับ 'ความถี่' ในการติดต่อทวงถามหนี้ตามกฎหมาย?",
+                options: [
+                    "ก. โทรได้ไม่เกินวันละ 3 ครั้ง หากลูกหนี้ไม่รับสาย",
+                    "ข. ติดต่อทวงถามหนี้ได้ไม่เกินวันละ 1 ครั้ง (นับเมื่อติดต่อลูกหนี้ได้จริง)",
+                    "ค. โทรได้ไม่จำกัดจำนวนครั้ง จนกว่าลูกหนี้จะรับปากว่าจะชำระเงิน",
+                    "ง. หากลูกหนี้ขอวางสายก่อนและบอกให้โทรใหม่หลังเลิกงาน ห้ามโทรซ้ำในวันนั้นทุกกรณี"
+                ],
+                ans: 1,
+                exp: "ติดต่อได้ไม่เกิน 1 ครั้งต่อวัน โดยนับเมื่อติดต่อลูกหนี้ได้จริง (ยกเว้นลูกหนี้เป็นฝ่ายขอให้ติดต่อกลับในเวลาอื่นของวันนั้นเอง)"
+            },
+            {
+                q: "3. เมื่อโทรไปยังเบอร์ของลูกหนี้ แต่ 'ภรรยาของลูกหนี้' เป็นผู้รับสายแทน พนักงานควรปฏิบัติอย่างไรตามหลัก 4P และ PDPA?",
+                options: [
+                    "ก. แจ้งยอดค้างชำระให้ภรรยาทราบ เพื่อให้ช่วยเตือนสามีมาจ่ายหนี้",
+                    "ข. แจ้งว่าเป็นบริษัททวงถามหนี้ และขู่ว่าหากไม่จ่ายพรุ่งนี้จะยึดรถ",
+                    "ค. แนะนำตัวและชื่อบริษัท ขอเรียนสายลูกหนี้ โดยไม่เปิดเผยเรื่องหนี้หรือยอดค้าง และฝากเบอร์ติดต่อกลับ",
+                    "ง. สอบถามที่ทำงานและเงินเดือนของลูกหนี้จากภรรยาเพื่อบันทึกในระบบ"
+                ],
+                ans: 2,
+                exp: "People (ถูกตัว) + PDPA: ห้ามเปิดเผยความเป็นหนี้แก่บุคคลที่สาม ให้แนะนำตัวและชื่อบริษัท ขอเรียนสายลูกหนี้ และฝากเบอร์ติดต่อกลับเท่านั้น"
+            },
+            {
+                q: "4. การติดต่อสอบถาม 'บุคคลอื่นที่มิใช่ลูกหนี้' (เช่น เพื่อนบ้าน หรือหัวหน้างาน) สามารถทำได้ในกรณีใด?",
+                options: [
+                    "ก. เพื่อแจ้งให้ทราบว่าลูกหนี้เป็นหนี้เสีย จะได้ช่วยกดดันให้อาย",
+                    "ข. เพื่อสอบถามสถานที่ติดต่อหรือช่องทางติดต่อลูกหนี้เท่านั้น โดยต้องแจ้งชื่อตัวผู้ทวงถามและห้ามเปิดเผยความเป็นหนี้",
+                    "ค. เพื่อทวงถามให้บุคคลนั้นชำระหนี้แทนลูกหนี้ แม้ไม่ได้เป็นผู้ค้ำประกัน",
+                    "ง. ทำได้ทุกกรณีหากลูกหนี้ปิดเครื่องหนีเกิน 7 วัน"
+                ],
+                ans: 1,
+                exp: "ติดต่อบุคคลอื่นได้เฉพาะเพื่อสอบถามสถานที่ติดต่อหรือช่องทางติดต่อลูกหนี้เท่านั้น ต้องแจ้งชื่อตัวผู้ติดต่อ และห้ามบอกเรื่องหนี้เด็ดขาด"
+            },
+            {
+                q: "5. ข้อใดถือเป็นการกระทำที่ 'ผิดกฎหมาย' ตาม พ.ร.บ.การทวงถามหนี้ มาตรา 12 (การทวงหนี้ในลักษณะเป็นเท็จหรือทำให้เข้าใจผิด)?",
+                options: [
+                    "ก. แจ้งยอดหนี้ค้างชำระและเบี้ยปรับผิดนัดตามข้อมูลจริงในระบบ",
+                    "ข. แนะนำทางเลือกโครงการช่วยเหลือ เช่น ปรับปรุงโครงสร้างหนี้ (TDR) หรือส่วนลดปิดบัญชี",
+                    "ค. พูดจาขู่ลูกหนี้ว่า 'ถ้าไม่จ่ายวันนี้ จะส่งตำรวจไปจับและติดคุกทันที' หรือแอบอ้างว่าเป็นสำนักงานทนายความ",
+                    "ง. แจ้งชื่อ-นามสกุลจริงของพนักงาน ชื่อบริษัท และชื่อสถาบันการเงินผู้ว่าจ้าง"
+                ],
+                ans: 2,
+                exp: "มาตรา 12 ห้ามข่มขู่ว่าจะติดคุก ห้ามแอบอ้างเป็นทนายความ สำนักงานกฎหมาย ตำรวจ ศาล หรือเจ้าหน้าที่ของรัฐ"
+            },
+            {
+                q: "6. ตามกฎหมาย PDPA บริษัท เกรียงธุรกิจ จำกัด มีสถานะทางกฎหมายเป็นอะไรในการรับจ้างติดตามหนี้ให้ธนาคารหรือลีสซิ่ง?",
+                options: [
+                    "ก. เจ้าของข้อมูลส่วนบุคคล (Data Subject)",
+                    "ข. ผู้ควบคุมข้อมูลส่วนบุคคล (Data Controller)",
+                    "ค. ผู้ประมวลผลข้อมูลส่วนบุคคล (Data Processor)",
+                    "ง. พนักงานเจ้าหน้าที่ของรัฐ"
+                ],
+                ans: 2,
+                exp: "ธนาคาร/ลีสซิ่งผู้ว่าจ้าง คือ ผู้ควบคุมข้อมูล (Data Controller) ส่วนบริษัทรับจ้างติดตามหนี้ (เกรียงธุรกิจ) คือ ผู้ประมวลผลข้อมูล (Data Processor)"
+            },
+            {
+                q: "7. พฤติกรรมใดของพนักงานติดตามหนี้ ที่ถือว่า 'ละเมิด PDPA' และเสี่ยงต่อโทษจำคุก/ปรับสูงสุด?",
+                options: [
+                    "ก. บันทึกผลการโทรและนัดชำระลงในระบบ CRM ของบริษัททันทีหลังวางสาย",
+                    "ข. ล็อกหน้าจอคอมพิวเตอร์ทุกครั้งเมื่อลุกออกจากโต๊ะทำงาน",
+                    "ค. แคปหน้าจอข้อมูลบัตรประชาชนและยอดหนี้ของลูกหนี้ส่งเข้า LINE ส่วนตัว เพื่อเอาไว้โทรตามต่อที่บ้าน",
+                    "ง. ยืนยันตัวตนลูกหนี้ด้วยวันเดือนปีเกิดก่อนแจ้งรายละเอียดยอดค้างชำระ"
+                ],
+                ans: 2,
+                exp: "ห้ามนำข้อมูลลูกหนี้ออกนอกระบบบริษัท ห้ามส่งเข้า LINE ส่วนตัว หรือถ่ายรูปหน้าจอ โทษอาญามาตรา 80 จำคุกไม่เกิน 6 เดือน หรือปรับไม่เกิน 500,000 บาท"
+            },
+            {
+                q: "8. กรณีลูกค้าขอชำระหนี้ทั้งหมดในคราวเดียวเพื่อปิดบัญชีเช่าซื้อ (ตามประกาศ สคบ.) หากลูกค้าผ่อนชำระค่างวดมาแล้ว 'เกินกว่า 2 ใน 3 ของค่างวดตามสัญญา' จะได้ส่วนลดดอกเบี้ยที่ยังไม่ถึงกำหนดเท่าใด?",
+                options: [
+                    "ก. ไม่น้อยกว่าร้อยละ 50",
+                    "ข. ไม่น้อยกว่าร้อยละ 60",
+                    "ค. ไม่น้อยกว่าร้อยละ 70",
+                    "ง. ร้อยละ 100 (ได้รับส่วนลดทั้งหมดของดอกเบี้ยที่ยังไม่ถึงกำหนดชำระ)"
+                ],
+                ans: 3,
+                exp: "ประกาศ สคบ.: ผ่อนไม่เกิน 1/3 ลดอย่างน้อย 60% | ผ่อน 1/3 ถึง 2/3 ลดอย่างน้อย 70% | เกินกว่า 2/3 ลดทั้งหมด 100%"
+            },
+            {
+                q: "9. ตามหลักบริการ 'SMILE' ของบริษัท เกรียงธุรกิจ จำกัด ตัวอักษร 'M (Mind)' หมายถึงข้อใด?",
+                options: [
+                    "ก. การพูดจาเสียงดังฟังชัดเพื่อกดดันให้ลูกหนี้ยอมจ่าย",
+                    "ข. การใจเย็น รับฟังปัญหาและเหตุผลของลูกหนี้ให้จบก่อนเสนอทางออก ไม่ใช้อารมณ์ตอบโต้",
+                    "ค. การจำสคริปต์ให้ได้ทุกตัวอักษรโดยไม่ต้องฟังคำตอบลูกค้า",
+                    "ง. การรีบวางสายทันทีเมื่อลูกค้าเริ่มบ่นหรืออธิบายปัญหาการเงิน"
+                ],
+                ans: 1,
+                exp: "M = Mind คือ ใจเย็น เข้าใจปัญหาลูกหนี้ ฟังเหตุผลให้จบก่อนเสนอทางออก ห้ามใช้อารมณ์หรือคำหยาบตอบโต้"
+            },
+            {
+                q: "10. หากพนักงานลงพื้นที่ติดตามทวงถามหนี้และไปพบตัวลูกหนี้ต่อหน้า พนักงานต้องแสดงหลักฐานใดแก่ลูกหนี้ตาม พ.ร.บ.การทวงถามหนี้?",
+                options: [
+                    "ก. ไม่ต้องแสดงหลักฐานใดๆ แค่แจ้งชื่อเล่นก็เพียงพอ",
+                    "ข. แสดงบัตรประจำตัวประชาชนของพนักงานเพียงอย่างเดียว",
+                    "ค. แสดงหลักฐานการมอบอำนาจให้ทวงถามหนี้ (หนังสือมอบอำนาจและบัตรพนักงาน)",
+                    "ง. แสดงหมายศาลหรือหมายยึดทรัพย์ที่ออกโดยบริษัท"
+                ],
+                ans: 2,
+                exp: "มาตรา 9 วรรค 4 & มาตรา 10: การลงพื้นที่พบตัวลูกหนี้ต้องแสดงหนังสือมอบอำนาจ (และหลักฐานการรับชำระหนี้หากรับเงิน) ทุกครั้ง"
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const quizResultBanner = document.getElementById('quiz-result-banner');
+
+        function renderQuiz() {
+            quizResultBanner.classList.add('hidden');
+            quizContainer.innerHTML = quizQuestions.map((item, qIdx) => `
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200" id="q-card-${qIdx}">
+                    <h3 class="text-sm sm:text-base font-bold text-autoxBlue-950 mb-3">${item.q}</h3>
+                    <div class="space-y-2 font-body">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-300 hover:border-autoxBlue-800 cursor-pointer transition-colors">
+                                <input type="radio" name="q_${qIdx}" value="${oIdx}" class="w-4 h-4 accent-autoxBlue-900">
+                                <span class="text-xs sm:text-sm text-slate-800">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="q-exp-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs font-body"></div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('submit-quiz-btn').addEventListener('click', () => {
+            let score = 0;
+            quizQuestions.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="q_${qIdx}"]:checked`);
+                const expBox = document.getElementById(`q-exp-${qIdx}`);
+                const card = document.getElementById(`q-card-${qIdx}`);
+                expBox.classList.remove('hidden');
+
+                if (selected && parseInt(selected.value) === item.ans) {
+                    score++;
+                    card.className = "p-4 sm:p-5 rounded-2xl bg-emerald-50/60 border-2 border-emerald-500";
+                    expBox.className = "mt-3 p-3 rounded-xl bg-emerald-100 text-emerald-950 text-xs font-body";
+                    expBox.innerHTML = `<b>✅ ถูกต้อง!</b> ${item.exp}`;
+                } else {
+                    card.className = "p-4 sm:p-5 rounded-2xl bg-autoxRed-50/60 border-2 border-autoxRed-500";
+                    expBox.className = "mt-3 p-3 rounded-xl bg-autoxRed-100 text-autoxRed-950 text-xs font-body";
+                    expBox.innerHTML = `<b>❌ ยังไม่ถูก (เฉลย: ${item.options[item.ans]})</b><br>${item.exp}`;
+                }
+            });
+
+            const passed = score >= 8;
+            quizResultBanner.classList.remove('hidden');
+            quizResultBanner.className = passed
+                ? "mt-4 p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-950 text-center"
+                : "mt-4 p-5 rounded-2xl bg-autoxRed-50 border-2 border-autoxRed-500 text-autoxRed-950 text-center";
+
+            quizResultBanner.innerHTML = `
+                <div class="text-2xl font-extrabold">${passed ? '🎉 ยินดีด้วย! สอบผ่านเกณฑ์มาตรฐาน' : '⚠️ ยังไม่ผ่านเกณฑ์ (ต้องได้ 8/10 ขึ้นไป)'}</div>
+                <div class="text-lg font-bold mt-1">คะแนนของคุณ: <span class="text-2xl underline">${score} / 10</span> คะแนน</div>
+                <p class="text-xs mt-1">${passed ? 'พร้อมสำหรับการฝึก Roleplay และการลงสนามจริงแล้วครับ!' : 'แนะนำให้ทบทวนสไลด์อบรม 4P & SMILE และลองทำแบบทดสอบใหม่อีกครั้งนะครับ'}</p>
+            `;
+            quizResultBanner.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('reset-quiz-btn').addEventListener('click', renderQuiz);
+        renderQuiz();
+
+        // ---------------- 9. TAB 6: 4-WEEK ONBOARDING ROADMAP ----------------
+        const roadmapWeeks = [
+            {
+                week: "สัปดาห์ที่ 1",
+                title: "ปูพื้นฐานกฎหมาย & ฝึก Roleplay",
+                tasks: [
+                    "เรียนสไลด์ พ.ร.บ.ทวงถามหนี้ & PDPA (4P + SMILE)",
+                    "ศึกษาคู่มือ AutoX (APCA, TDR, Hair Cut, Action Code)",
+                    "สอบข้อสอบ พ.ร.บ. & PDPA ให้ผ่านเกณฑ์ ≥ 8/10",
+                    "ซ้อมพูด Roleplay กับ AI และสอบ Mock Call กับหัวหน้าทีม"
+                ]
+            },
+            {
+                week: "สัปดาห์ที่ 2",
+                title: "ลงสนามจริง + พี่บัดดี้ประกบ",
+                tasks: [
+                    "วันที่ 1-2: นั่งฟังรุ่นพี่ (พี่นิสา/พี่ตาล/พี่ๆ ในทีม) โทรจริง",
+                    "วันที่ 3-5: เริ่มโทรพอร์ตงานจริงโดยมีพี่บัดดี้คอยประกบ",
+                    "ลง Action Code และส่ง Daily Report ตรงเวลาทุกวัน"
+                ]
+            },
+            {
+                week: "สัปดาห์ที่ 3",
+                title: "ประเมินคลิปเสียง & โค้ชชิ่ง",
+                tasks: [
+                    "หัวหน้าทีมสุ่มฟังคลิปเสียงสนทนาจริงและให้คำแนะนำ",
+                    "ปรับปรุงจังหวะการเจรจาและการเสนอทางออกปิดจบเคส",
+                    "เช็กความถูกต้องตามหลัก 4P และ PDPA 100%"
+                ]
+            },
+            {
+                week: "สัปดาห์ที่ 4",
+                title: "ยกระดับผลงาน & ประเมิน 30 วัน",
+                tasks: [
+                    "นำคำแนะนำไปปรับใช้จริงและสร้างยอดจัดเก็บ/ปิดปรับ",
+                    "ประเมินซ้ำรอบ 2 และสรุปผลประเมินงานครบ 30 วัน",
+                    "ทำงานได้ด้วยตนเองอย่างมั่นใจตามมาตรฐาน KBIZ"
+                ]
+            }
+        ];
+
+        const roadmapGrid = document.getElementById('roadmap-grid');
+        const progressBar = document.getElementById('roadmap-progress-bar');
+        const progressText = document.getElementById('roadmap-progress-text');
+        let checkedTasks = JSON.parse(localStorage.getItem('kb_roadmap_checks') || '{}');
+
+        function renderRoadmap() {
+            let total = 0;
+            let done = 0;
+
+            roadmapGrid.innerHTML = roadmapWeeks.map((w, wIdx) => `
+                <div class="p-4 rounded-2xl bg-autoxBlue-50/70 border border-autoxBlue-200 flex flex-col">
+                    <span class="self-start px-2.5 py-0.5 rounded bg-autoxBlue-900 text-autoxYellow-400 text-xs font-bold">${w.week}</span>
+                    <h3 class="text-base font-extrabold text-autoxBlue-950 mt-2 mb-3">${w.title}</h3>
+                    <div class="space-y-2.5 flex-1 font-body">
+                        ${w.tasks.map((t, tIdx) => {
+                            const key = `w${wIdx}_t${tIdx}`;
+                            total++;
+                            const isChecked = !!checkedTasks[key];
+                            if (isChecked) done++;
+                            return `
+                                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border ${isChecked ? 'border-emerald-400 bg-emerald-50/50' : 'border-slate-200'} cursor-pointer text-xs text-slate-800">
+                                    <input type="checkbox" onchange="toggleTask('${key}')" ${isChecked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-autoxBlue-900 shrink-0">
+                                    <span class="${isChecked ? 'line-through text-slate-400' : ''}">${t}</span>
+                                </label>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            progressBar.style.width = `${pct}%`;
+            progressText.textContent = `${pct}%`;
+        }
+
+        window.toggleTask = (key) => {
+            checkedTasks[key] = !checkedTasks[key];
+            localStorage.setItem('kb_roadmap_checks', JSON.stringify(checkedTasks));
+            renderRoadmap();
+        };
+
+        renderRoadmap();
+    </script>
+</body>
+</html>
